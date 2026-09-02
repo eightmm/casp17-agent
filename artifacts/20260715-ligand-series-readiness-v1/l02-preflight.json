@@ -1,0 +1,24 @@
+{
+  "target_id": "L02",
+  "ready": false,
+  "ligand_count": 647,
+  "issues": [
+    {
+      "code": "missing_task_codes",
+      "message": "647 ligand task codes are unset; do not infer PA from representative YAML"
+    },
+    {
+      "code": "missing_series_ranking",
+      "message": "series-ranked.json was not supplied"
+    },
+    {
+      "code": "gateway_contract_unknown",
+      "message": "Prediction Center LG gateway topology, ordinal convention, and A-only MDL rule are unverified"
+    },
+    {
+      "code": "series_bundle_writer_unwired",
+      "message": "the CLI does not yet generate one validated LG file per ligand; submission remains blocked"
+    }
+  ],
+  "sha256": "827b2370e7192760faa3fa9a6e07456d51fe970049dd9a82869eeb988489612c"
+}

@@ -1,0 +1,12 @@
+{
+  "target_chain": "A",
+  "sequence_identity": 1.0,
+  "normalization": "CSO is treated as cysteine for sequence identity only; deposited residue identity remains CSO.",
+  "target_position": 253,
+  "target_residue": "C",
+  "pdb_id": "8RBL",
+  "pdb_chain": "A",
+  "pdb_resname": "CSO",
+  "pdb_seqid": 268,
+  "pdb_icode": ""
+}

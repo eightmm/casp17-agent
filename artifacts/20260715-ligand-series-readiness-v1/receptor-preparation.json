@@ -1,0 +1,8 @@
+{
+  "states": [
+    {"target_id": "L01", "state_id": "8wem_a_zn401", "pdb_id": "8WEM", "chain": "A", "observed": true, "ligand_docking_allowed": false, "metal_aware_required": true, "retained": ["ZN401"], "receptor_pdb_sha256": "c3800fbbf384db9d32aa186a471ea0f5dfa24f43e4693bc3903d33f15f367a44"},
+    {"target_id": "L01", "state_id": "9xvh_a_zn201", "pdb_id": "9XVH", "chain": "A", "observed": true, "ligand_docking_allowed": false, "metal_aware_required": true, "retained": ["ZN201"], "receptor_pdb_sha256": "1f32217231ccec0ebf2357046d35bf3b9535ce5976e6ca42f555c88b3ca48044"},
+    {"target_id": "L02", "state_id": "8rbl_a_cso268_sah301", "pdb_id": "8RBL", "chain": "A", "observed": true, "ligand_docking_allowed": false, "metal_aware_required": false, "retained": ["CSO268", "SAH301"], "receptor_pdb_sha256": "3e5f49c2e9083c92521c7b3d75469cca9cdc4536623661381865c4aa634d8c9f"},
+    {"target_id": "L02", "state_id": "8raq_a_cys268_sam301", "pdb_id": "8RAQ", "chain": "A", "observed": true, "ligand_docking_allowed": false, "metal_aware_required": false, "retained": ["CYS268", "SAM301"], "receptor_pdb_sha256": "fc7ba08f7d21e68d85200cdb181eca83c121bf140559f9e4f6dea7a196787484"}
+  ]
+}

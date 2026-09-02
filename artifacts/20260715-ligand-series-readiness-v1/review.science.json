@@ -1,0 +1,15 @@
+{
+  "review_type": "independent scientific and submission-readiness review",
+  "status": "passed_after_resolution",
+  "resolved_findings": [
+    "Preflight now rejects boolean ranks and invalid gateway-contract field values.",
+    "Preflight is unconditionally blocked while the per-ligand LG bundle writer is unwired.",
+    "Reference-state configs cannot authorize docking and CIF sources are restricted to the local holo-CIF root.",
+    "Ranking rows must match the target's exact integer index and CASP ligand ID pairs.",
+    "Artifact hashes were regenerated after the final code and preflight outputs."
+  ],
+  "open_limitations": [
+    "Prediction Center gateway protocol, task codes, full-series ranking inputs, and bundle writer remain intentionally unresolved external or implementation gates.",
+    "No docking protocol, Vina run, cofolder run, GPU/Slurm allocation, or upload was performed."
+  ]
+}

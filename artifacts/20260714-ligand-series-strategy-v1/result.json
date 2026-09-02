@@ -1,0 +1,59 @@
+{
+  "decision": "No immediate ligand-docking screen is selected. L02 is the first receptor-calibration route using observed CSO268+SAH 8RBL; 8RAQ CYS268+SAM is a sensitivity/redocking state, not a hybrid receptor component.",
+  "reason": [
+    "The exact sequence mapping places target C253 at 8RBL chain A CSO268; 8RBL also contains SAH, an experimentally observed cofactor state.",
+    "Retained SAH occupies the observed cofactor state, so a ligand docking site and cofactor-overlap rule must be specified before screening the prepared 40-ligand panel.",
+    "8RAQ is a 1.4-Angstrom MmaA1-SAM experimental structure with CYS268 and is reserved as a sensitivity state plus SAM redocking control.",
+    "L01 has exact experimental structures with catalytic ZN, but unconstrained Vina energy is not a metal-coordination-aware affinity surrogate."
+  ],
+  "decision_rubric": {
+    "experimental_target_state_available": {
+      "L01": 2,
+      "L02": 2
+    },
+    "positive_control_available": {
+      "L01": 0,
+      "L02": 2
+    },
+    "standard_docking_score_interpretability": {
+      "L01": 0,
+      "L02": 1
+    },
+    "pre_entry_release_eligibility": {
+      "L01": 2,
+      "L02": 2
+    },
+    "total": {
+      "L01": 4,
+      "L02": 7
+    },
+    "interpretation": "Operational receptor-calibration prioritization only; these are not biological evidence of ligandability or authorization for ligand docking."
+  },
+  "non_claim": "No docking, cofolding, affinity prediction, ligand ranking, or ligand-docking protocol was executed by this run.",
+  "sources": [
+    {
+      "id": "PDB:8RAQ",
+      "url": "https://www.rcsb.org/structure/8RAQ"
+    },
+    {
+      "id": "PDB:8RBL",
+      "url": "https://www.rcsb.org/structure/8RBL"
+    },
+    {
+      "id": "PDB:8WEM",
+      "url": "https://www.rcsb.org/structure/8WEM"
+    },
+    {
+      "id": "PDB:9XVH",
+      "url": "https://www.rcsb.org/structure/9XVH"
+    },
+    {
+      "id": "CASP17:L01",
+      "url": "https://predictioncenter.org/casp17/target.cgi?id=221&view=ligand"
+    },
+    {
+      "id": "CASP17:L02",
+      "url": "https://predictioncenter.org/casp17/target.cgi?id=222&view=all"
+    }
+  ]
+}

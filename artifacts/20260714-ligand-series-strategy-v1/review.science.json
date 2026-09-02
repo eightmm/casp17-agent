@@ -1,0 +1,31 @@
+{
+  "review_type": "independent scientific review",
+  "status": "passed",
+  "review_scope": [
+    "research question and interpretation boundary",
+    "receptor-state and target-residue mapping",
+    "comparative-panel claims",
+    "release-date audit and provenance",
+    "execution reproducibility"
+  ],
+  "initial_major_findings_and_resolutions": [
+    {
+      "finding": "The 20-point L02 ligand-docking comparison was under-specified and statistically uninterpretable.",
+      "resolution": "Removed the ligand-docking effect-size claim. The panel remains a future heterogeneous supplied-microstate comparator, gated on a separately frozen protocol."
+    },
+    {
+      "finding": "The observed 8RBL CSO268+SAH state did not specify whether SAH was retained for ligand docking.",
+      "resolution": "Restricted 8RBL to a future receptor-calibration specification. Ligand docking is prohibited until a site, cofactor decision, and overlap rule are frozen."
+    },
+    {
+      "finding": "The calibration task itself lacked executable docking parameters and success criteria.",
+      "resolution": "Labeled calibration as a future specification task and prohibited execution or interpretation before receptor/cofactor preparation, engine settings, pose selection, and RMSD threshold are frozen."
+    },
+    {
+      "finding": "A channel-blocking mechanism was not directly auditable from the saved evidence.",
+      "resolution": "Removed the mechanism claim from the evidence record."
+    }
+  ],
+  "final_findings": [],
+  "final_assessment": "No blocking or major findings remain. The report does not authorize ligand docking or claim binding, affinity, ranking, or ligandability."
+}

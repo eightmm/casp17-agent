@@ -1,0 +1,96 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+.venvs/
+*.egg
+
+# uv
+.uv/
+
+# Tests / coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Project runtime
+runs/
+logs/
+*.log
+*.out
+*.err
+
+# Self-contained tool & weight tree (large; tracked only via .gitkeep markers).
+external/*
+!external/.gitkeep
+!external/bin/.gitkeep
+!external/weights/.gitkeep
+!external/cache/.gitkeep
+!external/.venvs/.gitkeep
+!external/src/.gitkeep
+
+# Template DBs and raw downloads (large; built or fetched by scripts/).
+data/templates/*
+!data/templates/.gitkeep
+!data/templates/_raw/.gitkeep
+!data/templates/_build/.gitkeep
+data/ccd/*
+!data/ccd/.gitkeep
+
+# SLURM
+slurm-*.out
+slurm-*.err
+
+# Large artefacts
+*.cif
+*.pdb
+*.sdf
+*.pdbqt
+*.dlg
+*.parquet
+!tests/fixtures/**
+!data/targets/**/*.cif
+!data/targets/**/*.pdb
+!data/targets/**/*.sdf
+
+# Submissions: keep .lg files but ignore intermediate scratch
+submissions/_scratch/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# watcher secrets (slack webhook etc) — never commit
+config/watch.secrets.yaml
+
+# Local run trees kept out of the published repo (large; regenerate with `casp17 run`).
+runs_smoke/
+runs_znvalidate/
+
+# Agent-harness local state (not part of the pipeline).
+.omc/
+.oms/
+
+# Submission working dirs and archives — the shipped .lg/.bind.txt/.ts files are tracked instead.
+submissions/*_phase2/
+submissions/*.tgz
+*.bak
+
+# Live watcher config carries the real CASP registration code — ship watch.example.yaml instead.
+config/watch.yaml
+
+# Unredacted originals kept for local recovery only — must never be published.
+.redact-backup/

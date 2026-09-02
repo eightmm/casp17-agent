@@ -1,0 +1,233 @@
+{
+  "8WEM": {
+    "pdb_id": "8WEM",
+    "path": "data/templates/_raw/holo_pdb_cif/8WEM.cif.gz",
+    "residue_counts": {
+      "CYS": 8,
+      "ZN": 2
+    },
+    "relevant_residues": [
+      {
+        "chain": "C",
+        "resname": "CYS",
+        "seqid": 157
+      },
+      {
+        "chain": "C",
+        "resname": "CYS",
+        "seqid": 189
+      },
+      {
+        "chain": "C",
+        "resname": "CYS",
+        "seqid": 224
+      },
+      {
+        "chain": "C",
+        "resname": "CYS",
+        "seqid": 271
+      },
+      {
+        "chain": "C",
+        "resname": "ZN",
+        "seqid": 401
+      },
+      {
+        "chain": "A",
+        "resname": "CYS",
+        "seqid": 157
+      },
+      {
+        "chain": "A",
+        "resname": "CYS",
+        "seqid": 189
+      },
+      {
+        "chain": "A",
+        "resname": "CYS",
+        "seqid": 224
+      },
+      {
+        "chain": "A",
+        "resname": "CYS",
+        "seqid": 271
+      },
+      {
+        "chain": "A",
+        "resname": "ZN",
+        "seqid": 401
+      }
+    ]
+  },
+  "9XVH": {
+    "pdb_id": "9XVH",
+    "path": "data/templates/_raw/holo_pdb_cif/9XVH.cif.gz",
+    "residue_counts": {
+      "CYS": 8,
+      "ZN": 4
+    },
+    "relevant_residues": [
+      {
+        "chain": "A",
+        "resname": "CYS",
+        "seqid": 13
+      },
+      {
+        "chain": "A",
+        "resname": "CYS",
+        "seqid": 60
+      },
+      {
+        "chain": "A",
+        "resname": "ZN",
+        "seqid": 201
+      },
+      {
+        "chain": "B",
+        "resname": "CYS",
+        "seqid": 13
+      },
+      {
+        "chain": "B",
+        "resname": "CYS",
+        "seqid": 60
+      },
+      {
+        "chain": "B",
+        "resname": "ZN",
+        "seqid": 201
+      },
+      {
+        "chain": "C",
+        "resname": "CYS",
+        "seqid": 13
+      },
+      {
+        "chain": "C",
+        "resname": "CYS",
+        "seqid": 60
+      },
+      {
+        "chain": "C",
+        "resname": "ZN",
+        "seqid": 201
+      },
+      {
+        "chain": "D",
+        "resname": "CYS",
+        "seqid": 13
+      },
+      {
+        "chain": "D",
+        "resname": "CYS",
+        "seqid": 60
+      },
+      {
+        "chain": "D",
+        "resname": "ZN",
+        "seqid": 201
+      }
+    ]
+  },
+  "8RAQ": {
+    "pdb_id": "8RAQ",
+    "path": "data/templates/_raw/holo_pdb_cif/8RAQ.cif.gz",
+    "residue_counts": {
+      "CYS": 6,
+      "SAM": 2
+    },
+    "relevant_residues": [
+      {
+        "chain": "A",
+        "resname": "CYS",
+        "seqid": 34
+      },
+      {
+        "chain": "A",
+        "resname": "CYS",
+        "seqid": 72
+      },
+      {
+        "chain": "A",
+        "resname": "CYS",
+        "seqid": 268
+      },
+      {
+        "chain": "A",
+        "resname": "SAM",
+        "seqid": 301
+      },
+      {
+        "chain": "A0A0",
+        "resname": "CYS",
+        "seqid": 34
+      },
+      {
+        "chain": "A0A0",
+        "resname": "CYS",
+        "seqid": 72
+      },
+      {
+        "chain": "A0A0",
+        "resname": "CYS",
+        "seqid": 268
+      },
+      {
+        "chain": "A0A0",
+        "resname": "SAM",
+        "seqid": 302
+      }
+    ]
+  },
+  "8RBL": {
+    "pdb_id": "8RBL",
+    "path": "data/templates/_raw/holo_pdb_cif/8RBL.cif.gz",
+    "residue_counts": {
+      "CSO": 2,
+      "CYS": 4,
+      "SAH": 2
+    },
+    "relevant_residues": [
+      {
+        "chain": "A",
+        "resname": "CYS",
+        "seqid": 34
+      },
+      {
+        "chain": "A",
+        "resname": "CYS",
+        "seqid": 72
+      },
+      {
+        "chain": "A",
+        "resname": "CSO",
+        "seqid": 268
+      },
+      {
+        "chain": "A",
+        "resname": "SAH",
+        "seqid": 301
+      },
+      {
+        "chain": "B",
+        "resname": "CYS",
+        "seqid": 34
+      },
+      {
+        "chain": "B",
+        "resname": "CYS",
+        "seqid": 72
+      },
+      {
+        "chain": "B",
+        "resname": "CSO",
+        "seqid": 268
+      },
+      {
+        "chain": "B",
+        "resname": "SAH",
+        "seqid": 301
+      }
+    ]
+  }
+}

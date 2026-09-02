@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "analysis_kind": "L02_SAH_redocking_calibration",
+  "created_at_utc": "2026-07-15T03:26:28.002381+00:00",
+  "scope": "modelled 8RBL CSO268 receptor with deposited SAH removed",
+  "inputs": {
+    "receptor_pdb": "runs/L02/receptor/8rbl_a_cso268_sah_removed_model/receptor.pdb",
+    "receptor_pdb_sha256": "c57a1363ed366fc1720416783761ce9daebd91df328494f86339dd16b8930db2",
+    "source_cif": "data/templates/_raw/holo_pdb_cif/8RBL.cif.gz",
+    "source_cif_sha256": "e47c31eaf38d2e83b30273a4827f2ef2ed15dca4dcd85f453382a89e4c994693",
+    "reference_ligand": {
+      "pdb_id": "8rbl",
+      "chain_id": "A",
+      "ccd_code": "SAH",
+      "altloc": "\u0000",
+      "n_heavy": 26,
+      "template_smiles": "c1nc(c2c(n1)n(cn2)[C@H]3[C@@H]([C@@H]([C@H](O3)CSCC[C@@H](C(=O)O)N)O)O)N"
+    }
+  },
+  "vina": {
+    "binary": "/home/jaemin/project/CASP17_own/external/bin/vina",
+    "version": "AutoDock Vina v1.2.7",
+    "exhaustiveness": 8,
+    "num_modes": 3,
+    "box_center_a": [
+      19.641,
+      -3.944,
+      35.7182
+    ],
+    "box_size_a": [
+      22.0,
+      22.0,
+      22.0
+    ],
+    "box_definition": "centroid of deposited 8RBL chain-A SAH heavy atoms"
+  },
+  "runs": [
+    {
+      "seed": 20260716,
+      "top_mode": 1,
+      "affinity_kcal_mol": -8.634,
+      "heavy_atom_rmsd_a": 0.5771858712142713,
+      "pose_pdbqt": "sah_seed_20260716.pdbqt",
+      "pose_sdf": "sah_seed_20260716_mode_1.sdf"
+    }
+  ],
+  "gate": {
+    "criterion": "at least 2 of 3 top poses at <=2.0 A and median <=2.0 A heavy-atom RMSD",
+    "n_runs": 1,
+    "n_top_poses_at_or_below_2a": 1,
+    "median_top_pose_rmsd_a": 0.5771858712142713,
+    "passed": false,
+    "next_action": "stop; revise receptor/preparation protocol"
+  },
+  "limitations": [
+    "This is a modelled cofactor-removed receptor, not a deposited ligand-free state.",
+    "A passed redocking gate validates only this SAH-pocket Vina setup, not CASP submission readiness."
+  ]
+}

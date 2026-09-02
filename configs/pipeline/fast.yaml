@@ -1,0 +1,91 @@
+# Fast preset — smoke testing or quick iteration on a new target.
+# Trims cofolders to Boltz-2 only, single seed, skips Foldseek + DiffDock.
+
+preset: fast
+
+search:
+  # fast: skip Foldseek and JackHMMER. Sequence + ligand-anchored only.
+  passes:
+    pass1: [axis_s, axis_l]
+    pass2: []                        # no second pass
+  axis_s:
+    db: data/templates/pdb_seq.mmseqs2
+    e_value: 1.0e-2
+    max_seqs: 50
+  axis_l:
+    ligand_db: data/templates/pdb_ligand.sqlite
+    ccd_fp: data/templates/ccd_fp.parquet
+    fp_radius: 2
+    fp_bits: 2048
+    min_tanimoto: 0.40
+    min_mcs_ratio: 0.40
+  axis_d: { enabled: false }
+  axis_f: { enabled: false }
+  merge:
+    weights: { w_s: 0.50, w_f: 0.0, w_l: 0.40, consensus_lambda: 0.10 }
+    keep_top_k: 10
+  qc:
+    holo_only: true
+    require_resolution_a: 3.5
+
+fold:
+  models: [boltz2]
+  seeds: 1
+  samples: 1
+  partition: test
+  time_limit: "01:30:00"
+
+dock:
+  template:
+    enabled: true
+    keep_top_per_template: 1
+    max_total_poses: 5
+    refine:
+      tool: mmff94
+      steps: 100
+      vina_score_only: false
+  direct:
+    enabled: true
+    pocket:
+      # fast: skip P2Rank; rely on template hits if any, else cofolding centroid.
+      sources: [template, cofolding]
+      template_cluster_cutoff_a: 4.0
+      cofolding_cluster_cutoff_a: 4.0
+      cross_source_dedupe_a: 6.0
+      max_pockets: 3               # fast preset stays tight
+      box_size_a: 22.5
+      grid_spacing_a: 0.375
+      manual_hint_path: "data/targets/{target_id}/pocket_hint.yaml"
+    vina:
+      seeds: 1
+      exhaustiveness: 8
+      num_modes: 5
+    diffdock:
+      enabled: false
+
+score:
+  posebusters:
+    drop_on_structural_fail: true
+    keep_with_soft_warnings: true
+  consensus:
+    rmsd_cutoff_a: 2.5
+    linkage: average
+    min_cluster_size: 1
+  ranker:
+    backend: gnina
+    weights:
+      consensus: 0.5
+      ranker: 0.3
+      plddt_pocket: 0.2
+  affinity:
+    sources: [boltz2]
+    aggregator: log_space_mean
+    sigma_clip: 3.0
+
+submit:
+  max_models: 1
+  affnty_on_model: 1
+  validator_strict: true
+  author_code: "${CASP17_AUTHOR_CODE}"
+  method_lines:
+    - "Fast smoke run (Boltz-2 single seed) — DO NOT submit live"

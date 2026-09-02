@@ -1,0 +1,30 @@
+# Example target spec.
+# Live targets land in data/targets/L<NNNN>/target.yaml with the same schema.
+# This file exists only to anchor `casp17 parse` smoke tests; do not submit.
+
+target_id: EXAMPLE_T1
+
+chains:
+  - chain_id: A
+    copies: 1
+    sequence: |
+      MKVLWAALLVTFLAGCQAKVEQAVETEPEPELRQQTEWQSGQRWELALGRFWDYLRWVQTL
+      SEQVQEELLSSQVTQELRALMDETMKELKAYKSELEEQLTPVAEETRARLSKELQAAQARL
+      GADMEDVCGRLVQYRGEVQAMLGQSTEELRVRLASHLRKLRKRLLRDADDLQKRLAVYQAG
+      AREGAERGLSAIRERLGPLVEQGRVRAATVGSLAGQPLQERAQAWGERLRARMEEMGSRTR
+      DRLDEVKEQVAEVRAKLEEQAQQIRLQAEAFQARLKSWFEPLVEDMQRQWAGLVEKVQAAV
+      GTSAAPVPSDNH
+
+ligands:
+  - index: 1
+    name: LG1
+    smiles: "CC(=O)Oc1ccccc1C(=O)O"   # aspirin — placeholder
+    ccd_code: AIN
+
+affinity:
+  required: false
+  unit: aa
+
+notes: |
+  Example target for skeleton smoke testing. Replace the sequence and SMILES
+  with the live CASP17 target before running submission.

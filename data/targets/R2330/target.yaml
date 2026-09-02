@@ -1,0 +1,28 @@
+# CASP17 RNA-ligand target R2330.
+# TPP riboswitch (holo form) bound to a synthetic small molecule ligand (not TPP).
+# Server-only, expires 2026-05-14.
+# Source: predictioncenter.org/casp17/target.cgi?id=57
+
+target_id: R2330
+
+chains:
+  - chain_id: A
+    copies: 1
+    molecule_type: rna
+    sequence: |
+      ACUCGGGGUGCCCUUCAAAAGAAGGCUGAGAAAUACCCGUAUCACCUGAUCUGGAUAAUGCCAGCGUAGGGAAGU
+
+ligands:
+  - index: 0
+    name: LIG
+    smiles: "N1=CC(=C(C=C1)NC2CNC2)NCC3=CC4=NC=CN=C4C=C3"
+
+affinity:
+  required: false
+  unit: aa
+
+notes: |
+  TPP riboswitch (E. coli thiM aptamer scaffold) repurposed for a synthetic ligand
+  (pyridine + azetidine + quinoxalinylmethylamine, no PDB CCD code), EM structure.
+  75 nt RNA + small molecule. Pipeline: cofold-only (Boltz-2 + Boltz-2x + Chai-1 +
+  Protenix), quality preset. RNA chain id is rewritten to `0` at LG submit time.

@@ -1,0 +1,36 @@
+# CASP17_own retrospective regression panel.
+# Populate each entry's target_yaml + truth_sdf when the holo data is staged.
+# Categories: standard | covalent | metallo | macrocycle | cryptic | rna_dna
+#
+# Once populated, run:
+#   uv run python scripts/retrospective_panel.py --panel data/retrospective/panel.yaml
+#
+# CI keeps an eye on per-category pass-rate; a regression in any class blocks
+# release.
+
+targets:
+  - target_id: RETRO_1STP
+    category: standard
+    target_yaml: 1STP/target.yaml
+    truth_sdf: 1STP/truth.sdf
+    primary_ligand_index: 0
+    rmsd_pass_threshold_a: 2.5
+    notes: "Streptavidin chain A + biotin (PDB 1STP). Rigid pocket, H-bond network."
+  - target_id: RETRO_3PTB
+    category: standard
+    target_yaml: 3PTB/target.yaml
+    truth_sdf: 3PTB/truth.sdf
+    primary_ligand_index: 0
+    rmsd_pass_threshold_a: 2.5
+    notes: "Bovine trypsin + benzamidine (PDB 3PTB). Canonical small-molecule docking benchmark."
+  - target_id: RETRO_3HS4
+    category: metallo
+    target_yaml: 3HS4/target.yaml
+    truth_sdf: 3HS4/truth.sdf
+    primary_ligand_index: 0
+    rmsd_pass_threshold_a: 2.5
+    notes: "Carbonic anhydrase II (Zn²⁺) + acetazolamide (PDB 3HS4); metal-coordinated sulfonamide via Zn-bound primary sulfonamide."
+# Future categories to seed (uncomment + add target.yaml/truth.sdf when staged):
+#   - target_id: RETRO_<COV>
+#     category: covalent
+#     notes: "Covalent CYS-acrylamide warhead; reactive Lane validation."

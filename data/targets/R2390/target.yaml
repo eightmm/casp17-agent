@@ -1,0 +1,33 @@
+# CASP17 RNA-ligand target R2390.
+# RNA-NMN complex (X-RAY), 34 nt RNA + NMN (nicotinamide mononucleotide).
+# All-group target. Server expired 2026-06-19, human expires 2026-07-01 (UTC).
+# Source: predictioncenter.org/casp17/target.cgi?id=154
+
+target_id: R2390
+
+chains:
+  - chain_id: A
+    copies: 1
+    molecule_type: rna
+    sequence: |
+      GGUGGGUUCUUCCUCGCCACGGUAAAAACAAGGA
+
+ligands:
+  - index: 0
+    name: NMN
+    smiles: "NC(=O)c1ccc[n+](c1)[C@@H]2O[C@H](CO[P](O)(O)=O)[C@@H](O)[C@H]2O"
+    ccd_code: NMN
+
+affinity:
+  required: false
+  unit: aa
+
+notes: |
+  RNA-NMN complex, X-RAY. 34 nt RNA bound to NMN (nicotinamide mononucleotide,
+  CCD code NMN) — the nicotinamide-riboside-monophosphate half of NAD+ (cf.
+  R2387). Pipeline: cofold-only (Boltz-2 + Boltz-2x + Chai-1 + Protenix),
+  quality preset, --only parse,fold,score,submit (RNA search segfaults). RNA
+  chain id rewritten to `0` at LG submit. NMN carries a pyridinium cation
+  (`[n+]`); RDKit MDL block emits `M  CHG` — validator accepts this (cf.
+  R2326/R2327/R2387). extract.py AssignBondOrdersFromTemplate gate guards the
+  R2365-style phosphate over-bonding topology rejection.

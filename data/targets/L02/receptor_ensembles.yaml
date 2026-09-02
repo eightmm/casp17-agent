@@ -1,0 +1,48 @@
+schema_version: 1
+target_id: L02
+states:
+  - state_id: 8rbl_a_cso268_sah301
+    pdb_id: 8RBL
+    cif_path: ../../templates/_raw/holo_pdb_cif/8RBL.cif.gz
+    source_sha256: e47c31eaf38d2e83b30273a4827f2ef2ed15dca4dcd85f453382a89e4c994693
+    model: 1
+    chain_id: A
+    retained_components:
+      - {resname: CSO, seqid: 268, role: oxidized_target_residue}
+      - {resname: SAH, seqid: 301, role: observed_cofactor}
+    observed: true
+    purpose: observed oxidized-state calibration reference
+    ligand_docking_allowed: false
+    target_residue: {target_position: 253, target_resname: C, pdb_seqid: 268, pdb_resname: CSO}
+    limitations:
+      - Retained SAH occupies the observed cofactor state; no ligand pocket is specified.
+  - state_id: 8raq_a_cys268_sam301
+    pdb_id: 8RAQ
+    cif_path: ../../templates/_raw/holo_pdb_cif/8RAQ.cif.gz
+    source_sha256: 528c7cb2fb276f8ae1249d55fcddff04906b80d3cf02aedca2888b43be49d981
+    model: 1
+    chain_id: A
+    retained_components:
+      - {resname: CYS, seqid: 268, role: reduced_sensitivity_residue}
+      - {resname: SAM, seqid: 301, role: observed_cofactor}
+    observed: true
+    purpose: reduced-state sensitivity and SAM-redocking reference
+    ligand_docking_allowed: false
+    target_residue: {target_position: 253, target_resname: C, pdb_seqid: 268, pdb_resname: CYS}
+    limitations:
+      - Sensitivity reference only; must not be hybridized with the 8RBL CSO state.
+  - state_id: 8rbl_a_cso268_sah_removed_model
+    pdb_id: 8RBL
+    cif_path: ../../templates/_raw/holo_pdb_cif/8RBL.cif.gz
+    source_sha256: e47c31eaf38d2e83b30273a4827f2ef2ed15dca4dcd85f453382a89e4c994693
+    model: 1
+    chain_id: A
+    retained_components:
+      - {resname: CSO, seqid: 268, role: oxidized_target_residue}
+    observed: false
+    purpose: modelled cofactor-removed receptor for an explicit SAH-pocket docking smoke
+    ligand_docking_allowed: false
+    target_residue: {target_position: 253, target_resname: C, pdb_seqid: 268, pdb_resname: CSO}
+    limitations:
+      - SAH removal creates a modelled receptor state, not the deposited 8RBL complex.
+      - Any ligand ranking requires a passed SAH redocking control and remains model-based.

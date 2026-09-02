@@ -1,0 +1,68 @@
+{
+  "L01": {
+    "target_id": "L01",
+    "accepted_ligands": 1208,
+    "quarantined_ligands": 1,
+    "task_codes_set": 0,
+    "formal_charge_counts": {
+      "-1": 5,
+      "0": 1036,
+      "1": 155,
+      "2": 12
+    },
+    "heavy_atom_min_median_max": [
+      1,
+      14,
+      22
+    ],
+    "mw_min_median_max": [
+      20.027,
+      205.026,
+      299.418
+    ],
+    "d2o_controls": [
+      "L010202"
+    ],
+    "panel": {
+      "group": "carboxyl_ZBG_prior",
+      "prior_pool_size": 122,
+      "control_pool_size": 1086,
+      "panel_size": 40,
+      "rationale": "Carboxyl is a preselected zinc-binding hypothesis; this is not an exhaustive zinc-binding-group classification or a binding label.",
+      "selection": "lexicographic seed plus deterministic Morgan-radius-2 max-min diversity; controls matched greedily by MW, heavy atoms, and hetero atoms, and formal charge for L01"
+    }
+  },
+  "L02": {
+    "target_id": "L02",
+    "accepted_ligands": 647,
+    "quarantined_ligands": 0,
+    "task_codes_set": 0,
+    "formal_charge_counts": {
+      "-1": 2,
+      "0": 580,
+      "1": 61,
+      "2": 4
+    },
+    "heavy_atom_min_median_max": [
+      1,
+      14,
+      22
+    ],
+    "mw_min_median_max": [
+      20.027,
+      211.268,
+      299.418
+    ],
+    "d2o_controls": [
+      "L020115"
+    ],
+    "panel": {
+      "group": "formally_cationic_channel_prior",
+      "prior_pool_size": 65,
+      "control_pool_size": 582,
+      "panel_size": 40,
+      "rationale": "Supplied formal charge is a heterogeneous input-state comparator, not an assay-pH protonation or causal affinity assertion.",
+      "selection": "lexicographic seed plus deterministic Morgan-radius-2 max-min diversity; controls matched greedily by MW, heavy atoms, and hetero atoms"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# CASP17 RNA-ligand target R2314.
+# Tryptophan binding aptamer (holo form). Server-only, expires 2026-05-06.
+# Source: predictioncenter.org/casp17/target.cgi?target=R2314
+
+target_id: R2314
+
+chains:
+  - chain_id: A
+    copies: 1
+    molecule_type: rna
+    sequence: |
+      CGAGGACCGGUACGGCCGCCACUCG
+
+ligands:
+  - index: 0
+    name: TRP
+    smiles: "c1ccc2c(c1)c(c[nH]2)C[C@@H](C(=O)O)N"
+    ccd_code: TRP
+
+affinity:
+  required: false
+  unit: aa
+
+notes: |
+  In vitro selected tryptophan-binding aptamer, EM structure. 25 nt RNA + L-Trp.
+  Pipeline: cofold-only (Boltz-2 + Chai-1 + Protenix). Lane B (template alignment)
+  and Lane C (Vina) are protein-ligand specific and are skipped for RNA targets.

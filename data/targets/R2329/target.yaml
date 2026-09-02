@@ -1,0 +1,29 @@
+# CASP17 RNA-ligand target R2329.
+# SAMURI ribozyme (holo form) + SAM. Server-only, expires 2026-05-14.
+# Source: predictioncenter.org/casp17/target.cgi?id=56
+
+target_id: R2329
+
+chains:
+  - chain_id: A
+    copies: 1
+    molecule_type: rna
+    sequence: |
+      CGGAGUCAUGGCUCAGGGCUGUUCGCAGCCGCUGCAGUCAGUCGAAAGACUGAGACUCCG
+
+ligands:
+  - index: 0
+    name: SAM
+    smiles: "C[S@@+](CC[C@@H](C(=O)[O-])N)C[C@@H]1[C@H]([C@H]([C@@H](O1)n2cnc3c2ncnc3N)O)O"
+    ccd_code: SAM
+
+affinity:
+  required: false
+  unit: aa
+
+notes: |
+  In vitro selected SAM-binding ribozyme (SAMURI), EM structure. 60 nt RNA + SAM.
+  Pipeline: cofold-only (Boltz-2 + Boltz-2x + Chai-1 + Protenix), quality preset.
+  Lane B (template alignment) and Lane C (Vina) are protein-ligand specific and
+  are skipped for RNA targets. SMILES carries S@@+ / carboxylate, so MDL block
+  will emit `M  CHG` — validator already accepts this (see R2326/R2327 prior runs).

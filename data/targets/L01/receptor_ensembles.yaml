@@ -1,0 +1,31 @@
+schema_version: 1
+target_id: L01
+states:
+  - state_id: 8wem_a_zn401
+    pdb_id: 8WEM
+    cif_path: ../../templates/_raw/holo_pdb_cif/8WEM.cif.gz
+    source_sha256: ccbd7516e636b6d97348f2da5ecd3feac06bbb9d2874319f7e980f3a531b2ea0
+    model: 1
+    chain_id: A
+    retained_components:
+      - {resname: ZN, seqid: 401, role: catalytic_metal}
+    observed: true
+    purpose: experimental zinc-state reference
+    ligand_docking_allowed: false
+    metal_aware_required: true
+    limitations:
+      - Standard Vina/PDBQT conversion is not a zinc-coordination model.
+  - state_id: 9xvh_a_zn201
+    pdb_id: 9XVH
+    cif_path: ../../templates/_raw/holo_pdb_cif/9XVH.cif.gz
+    source_sha256: 8a7c3bfb7be5a7ddb92cea795d4a4651fabc95d9cbeb8e31409565675a2ebe93
+    model: 1
+    chain_id: A
+    retained_components:
+      - {resname: ZN, seqid: 201, role: catalytic_metal}
+    observed: true
+    purpose: independent mature-BFT1 zinc-state reference
+    ligand_docking_allowed: false
+    metal_aware_required: true
+    limitations:
+      - Standard Vina/PDBQT conversion is not a zinc-coordination model.

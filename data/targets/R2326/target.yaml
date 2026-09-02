@@ -1,0 +1,27 @@
+# CASP17 RNA-ligand target R2326.
+# Arginine binding aptamer (holo form). Server-only, expires 2026-05-13.
+# Source: predictioncenter.org/casp17/target.cgi?target=R2326
+
+target_id: R2326
+
+chains:
+  - chain_id: A
+    copies: 1
+    molecule_type: rna
+    sequence: |
+      GCAGCCGCGCGUGGCCUUGAUGUUGUGCCCGGGCUGC
+
+ligands:
+  - index: 0
+    name: ARG
+    smiles: "C(C[C@@H](C(=O)O)N)CNC(=[NH2+])N"
+    ccd_code: ARG
+
+affinity:
+  required: false
+  unit: aa
+
+notes: |
+  In vitro selected arginine-binding RNA aptamer, EM structure. 37 nt RNA + L-Arg.
+  Pipeline: cofold-only (Boltz-2 + Chai-1 + Protenix). Lane B (template alignment)
+  and Lane C (Vina) are protein-ligand specific and are skipped for RNA targets.

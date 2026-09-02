@@ -1,0 +1,27 @@
+# CASP17 RNA-ligand target R2328.
+# Isoleucine binding aptamer (holo form). Server-only, expires 2026-05-13.
+# Source: predictioncenter.org/casp17/target.cgi?target=R2328
+
+target_id: R2328
+
+chains:
+  - chain_id: A
+    copies: 1
+    molecule_type: rna
+    sequence: |
+      GGUCUUACGUCGUUCGCGACUAUUGGGAGACC
+
+ligands:
+  - index: 0
+    name: ILE
+    smiles: "CC[C@H](C)[C@@H](C(=O)O)N"
+    ccd_code: ILE
+
+affinity:
+  required: false
+  unit: aa
+
+notes: |
+  In vitro selected isoleucine-binding RNA aptamer, EM structure. 32 nt RNA + L-Ile.
+  Pipeline: cofold-only (Boltz-2 + Chai-1 + Protenix). Lane B (template alignment)
+  and Lane C (Vina) are protein-ligand specific and are skipped for RNA targets.

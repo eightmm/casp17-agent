@@ -1,0 +1,104 @@
+# Balanced preset — default for live submissions.
+# fast.yaml drops cofolders and seeds; quality.yaml adds extra seeds + secondary pockets.
+
+preset: balanced
+
+search:
+  # 3-axis template search (sequence, structure, ligand-anchored) over 2 passes.
+  # axis-D (deep MSA via JackHMMER) is dispatched here too but feeds the fold lane.
+  passes:
+    pass1: [axis_s, axis_l, axis_d]
+    pass2: [axis_f]                  # needs cheap fold from pass1
+  axis_s:                            # MMseqs2
+    db: data/templates/pdb_seq.mmseqs2
+    e_value: 1.0e-3
+    max_seqs: 200
+  axis_f:                            # Foldseek
+    db: data/templates/pdb_struct.foldseek
+    prob_threshold: 0.7
+    max_hits: 100
+  axis_l:                            # ligand-anchored
+    ligand_db: data/templates/pdb_ligand.sqlite
+    ccd_fp: data/templates/ccd_fp.parquet
+    fp_radius: 2
+    fp_bits: 2048
+    min_tanimoto: 0.40
+    min_mcs_ratio: 0.40
+  axis_d:                            # JackHMMER (AF3 protocol)
+    enabled: true
+    iterations: 3
+    bg: true                         # background; do not block pass1 merge
+  merge:
+    weights: { w_s: 0.30, w_f: 0.30, w_l: 0.30, consensus_lambda: 0.10 }
+    keep_top_k: 25
+  qc:
+    holo_only: true                  # apo chains pre-filtered at DB build time
+    require_resolution_a: 3.5        # drop hits worse than this
+
+fold:
+  models: [af3, boltz2, boltz2x, chai1, protenix]
+  seeds: 5
+  samples: 5
+  partition: 6000ada
+  time_limit: "06:00:00"
+
+dock:
+  template:
+    enabled: true
+    keep_top_per_template: 3
+    max_total_poses: 15
+    refine:
+      tool: mmff94
+      steps: 200
+      vina_score_only: true
+  direct:
+    enabled: true
+    pocket:
+      # All dedup'd pockets are docked. Source priority is for tie-breaking and
+      # downstream ranker prior — NOT a quality cut.
+      sources: [template, cofolding, p2rank]
+      template_cluster_cutoff_a: 4.0
+      cofolding_cluster_cutoff_a: 4.0
+      cross_source_dedupe_a: 6.0   # merge centres closer than this; higher-trust source wins
+      max_pockets: 8               # safety cap, not a quality filter
+      box_size_a: 22.5
+      grid_spacing_a: 0.375
+      manual_hint_path: "data/targets/{target_id}/pocket_hint.yaml"  # optional
+    vina:
+      seeds: 5
+      exhaustiveness: 32
+      num_modes: 9
+    diffdock:
+      enabled: true
+      num_poses: 40
+      reranker: confidence_score
+
+score:
+  posebusters:
+    drop_on_structural_fail: true
+    keep_with_soft_warnings: true
+  consensus:
+    rmsd_cutoff_a: 2.0
+    linkage: average
+    min_cluster_size: 1
+  ranker:
+    backend: gnina       # v1; replace with trained ranker once dataset exists
+    weights:
+      consensus: 0.6
+      ranker: 0.3
+      plddt_pocket: 0.1
+  affinity:
+    sources: [boltz2, boltz2x, vina_calibrated]
+    aggregator: log_space_mean
+    sigma_clip: 2.0
+
+submit:
+  max_models: 5
+  affnty_on_model: 1
+  validator_strict: true
+  author_code: "${CASP17_AUTHOR_CODE}"   # set in env or .env
+  method_lines:
+    - "Ensemble cofolding (AF3 + Boltz-2/2x + Chai-1 + Protenix)"
+    - "Template-aware ligand alignment (MCS + local refine)"
+    - "PoseBusters validity + consensus clustering + GNN re-rank"
+    - "Log-space Kd ensemble across affinity heads"

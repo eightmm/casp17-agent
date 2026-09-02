@@ -1,0 +1,29 @@
+# Configuration for `casp17 watch` (the automated target watcher).
+# By default the watcher prepares + validates submissions but never POSTs; the
+# operator runs the staged curl command after review. Auto-submission is opt-in
+# and gated (see auto_submit below) — a successful POST is IRREVERSIBLE.
+
+# CASP group credentials.
+author_code: "XXXX-XXXX-XXXX"   # 12-digit registration code (LG AUTHOR record)
+email: "you@example.org"       # must match the registered server domain
+
+# Pipeline.
+preset: "quality"                 # fast | balanced | quality
+sbatch_script: "slurm/run_pipeline.sbatch"
+
+# Paths (relative to repo root).
+targets_dir: "data/targets"
+runs_root: "runs"
+state_path: "runs/watch_state.json"
+inbox_path: "runs/watch_inbox.md"
+submissions_dir: "submissions"
+
+# Auto-submission (IRREVERSIBLE POST to the CASP endpoint). Gated:
+#   auto_submit=false        → never POSTs (default; staged curl only).
+#   auto_submit=true + dry_run=true  → logs the exact POST to Slack, sends nothing.
+#   auto_submit=true + dry_run=false → live POST once per target, but ONLY when
+#                                      LG is valid AND phase-2 verdict != fail.
+# Env overrides: CASP17_AUTO_SUBMIT, CASP17_AUTO_SUBMIT_DRYRUN.
+auto_submit: true
+auto_submit_dry_run: true
+submit_endpoint: "https://predictioncenter.org/casp17/submit"

@@ -1,0 +1,69 @@
+{
+  "retrieved_at": "2026-07-14",
+  "sources": [
+    {
+      "id": "PDB:8RAQ",
+      "url": "https://www.rcsb.org/structure/8RAQ",
+      "facts_used": [
+        "MmaA1 with SAM; X-ray resolution 1.40 Angstrom.",
+        "The deposited coordinates contain CYS at residue 268 and SAM."
+      ]
+    },
+    {
+      "id": "PDB:8RBL",
+      "url": "https://www.rcsb.org/structure/8RBL",
+      "facts_used": [
+        "MmaA1 with SAH; X-ray resolution 1.55 Angstrom.",
+        "The deposited coordinates contain CSO at residue 268 and SAH."
+      ]
+    },
+    {
+      "id": "PDB:8WEM",
+      "url": "https://www.rcsb.org/structure/8WEM",
+      "facts_used": [
+        "Bacteroides fragilis toxin 1; X-ray resolution 1.80 Angstrom.",
+        "The primary citation identifies a catalytic zinc ion in the BFT metalloenzyme active site."
+      ]
+    },
+    {
+      "id": "PDB:9XVH",
+      "url": "https://www.rcsb.org/structure/9XVH",
+      "facts_used": [
+        "Mature Bacteroides fragilis toxin 1; X-ray resolution 1.94 Angstrom.",
+        "The entry includes ZN as a ligand."
+      ]
+    },
+    {
+      "id": "CASP17:L02",
+      "url": "https://predictioncenter.org/casp17/target.cgi?id=222&view=all",
+      "facts_used": [
+        "Target instruction: treat C253 as oxidized cysteine (CSO) when generating the structure."
+      ]
+    },
+    {
+      "id": "CASP17:L01",
+      "url": "https://predictioncenter.org/casp17/target.cgi?id=221&view=ligand",
+      "facts_used": [
+        "Target is a ligand-series experiment for BFT1."
+      ]
+    }
+  ],
+  "local_coordinate_observations": [
+    {
+      "source": "data/templates/_raw/holo_pdb_cif/8RAQ.cif.gz",
+      "observation": "Contains SAM and CYS at residue 268; no CSO residue found."
+    },
+    {
+      "source": "data/templates/_raw/holo_pdb_cif/8RBL.cif.gz",
+      "observation": "Contains SAH and CSO at residue 268; the exact 271-position CASP mapping is saved separately."
+    },
+    {
+      "source": "data/templates/_raw/holo_pdb_cif/8WEM.cif.gz",
+      "observation": "Contains Zn."
+    },
+    {
+      "source": "data/templates/_raw/holo_pdb_cif/9XVH.cif.gz",
+      "observation": "Contains Zn."
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "run_id": "20260715-ligand-series-readiness-v1",
+  "question": "Can CASP17 L01/L02 advance safely through receptor preparation and ligand-series submission preparation without guessing missing CASP requirements?",
+  "plan": [
+    {"id": "reference-preparation", "description": "Materialize configured experimental receptor references.", "status": "completed"},
+    {"id": "submission-preflight", "description": "Evaluate task/rank/quarantine/gateway readiness without inferring missing data.", "status": "completed"},
+    {"id": "docking-and-submission-boundary", "description": "Record the unresolved protocol and gateway gates; do not dock or upload.", "status": "completed"},
+    {"id": "independent-review", "description": "Independently review scientific state and fail-closed submission logic.", "status": "completed"}
+  ],
+  "inputs": [
+    {"type": "target", "path": "../../data/targets/L01/target.yaml"},
+    {"type": "target", "path": "../../data/targets/L02/target.yaml"},
+    {"type": "screening-library", "path": "../../data/targets/L01/screening.accepted.yaml"},
+    {"type": "screening-library", "path": "../../data/targets/L02/screening.accepted.yaml"},
+    {"type": "experimental-structure", "path": "../../data/templates/_raw/holo_pdb_cif/8WEM.cif.gz", "sha256": "ccbd7516e636b6d97348f2da5ecd3feac06bbb9d2874319f7e980f3a531b2ea0"},
+    {"type": "experimental-structure", "path": "../../data/templates/_raw/holo_pdb_cif/9XVH.cif.gz", "sha256": "8a7c3bfb7be5a7ddb92cea795d4a4651fabc95d9cbeb8e31409565675a2ebe93"},
+    {"type": "experimental-structure", "path": "../../data/templates/_raw/holo_pdb_cif/8RAQ.cif.gz", "sha256": "528c7cb2fb276f8ae1249d55fcddff04906b80d3cf02aedca2888b43be49d981"},
+    {"type": "experimental-structure", "path": "../../data/templates/_raw/holo_pdb_cif/8RBL.cif.gz", "sha256": "e47c31eaf38d2e83b30273a4827f2ef2ed15dca4dcd85f453382a89e4c994693"}
+  ],
+  "code": [
+    {"path": "../../src/casp17/dock/receptor_prep.py", "sha256": "37a8b487320e67207ea8e70ad390d928e74eefc84b186739ceff403d0b04499c"},
+    {"path": "../../src/casp17/submit/series_preflight.py", "sha256": "2a87c8e492fc1d93dd693bca643041dc6006cd107e7b98e376d5b693295aae7f"},
+    {"path": "../../src/casp17/cli.py", "sha256": "8215c8d8d1e041aa80f183c80a1945aa550bbb93da8afbbe00699975d1157b28"}
+  ],
+  "executions": [
+    {"command": "casp17 prepare-receptors L01/L02", "exit_code": 0, "log": "commands.md"},
+    {"command": "casp17 series-preflight L01/L02", "exit_code": 0, "log": "commands.md"},
+    {"command": "ruff focused checks and 49 focused tests", "exit_code": 0, "log": "commands.md"}
+  ],
+  "environment": {"python": "3.12.3", "backend": "local CPU; no docking engine invoked"},
+  "artifacts": [
+    {"path": "plan.md", "kind": "plan", "sha256": "77a2b51162e77e6bf5f223c27610ec37feda6dc4ab2e36b9241fb7b55abffc1d"},
+    {"path": "report.md", "kind": "report", "sha256": "cc0f06f63f5a9a25d8eb3b5092c3564e199b89ab23eabd0b3aa1f3c721c74687"},
+    {"path": "commands.md", "kind": "execution-record", "sha256": "d05b36a730ca42d0dbe9bc44684c80b8c5d89ca6045bfde5e6c27a3953ad136a"},
+    {"path": "receptor-preparation.json", "kind": "reference-state-output", "sha256": "285645909e11516287bbb150d87aaa78c6bf35ca679fc786ee4bfffebe2172c6"},
+    {"path": "review.science.json", "kind": "independent-review", "sha256": "ebd057adff54e3a03bd704fe9ee37840ed80a631cc629b663a14a192943bac6e"},
+    {"path": "l01-preflight.json", "kind": "submission-preflight", "sha256": "42e938efc3134a49866ed6f5633376b9e0f3c36472abdc3240e510221b8af09f"},
+    {"path": "l02-preflight.json", "kind": "submission-preflight", "sha256": "ac1078fdf35b37780c1eadfff27d5fac15ac4fe331ea34fa9558e04d78325c6f"}
+  ],
+  "claims": [
+    {"id": "C1-receptor-state", "text": "Configured L01 Zn and L02 CSO/SAH or CYS/SAM reference states materialize with source hashes and do not authorize docking.", "evidence": ["receptor-preparation.json", "report.md"]},
+    {"id": "C2-submission-blocked", "text": "Both full libraries are not submission-ready because explicit task codes, a complete ranking, and verified gateway semantics are unavailable; L01 additionally has one quarantined source row.", "evidence": ["l01-preflight.json", "l02-preflight.json", "report.md"]}
+  ],
+  "review": {"status": "passed", "findings": [], "record": "review.science.json"}
+}

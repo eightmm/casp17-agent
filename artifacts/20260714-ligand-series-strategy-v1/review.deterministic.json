@@ -1,0 +1,29 @@
+{
+  "findings": [
+    {
+      "code": "incomplete-plan",
+      "message": "Plan step is not complete: independent-review"
+    },
+    {
+      "code": "incomplete-plan",
+      "message": "Plan step is not complete: l02-receptor-preparation"
+    },
+    {
+      "code": "missing-evidence",
+      "message": "Claim evidence is not a saved artifact: ../../data/targets/L01/screening.provenance.json"
+    },
+    {
+      "code": "missing-evidence",
+      "message": "Claim evidence is not a saved artifact: ../../data/targets/L02/screening.provenance.json"
+    },
+    {
+      "code": "missing-evidence",
+      "message": "Claim evidence is not a saved artifact: https://predictioncenter.org/casp17/target.cgi?id=222&view=all"
+    },
+    {
+      "code": "missing-evidence",
+      "message": "Claim evidence is not a saved artifact: https://www.rcsb.org/structure/8RAQ"
+    }
+  ],
+  "status": "findings"
+}

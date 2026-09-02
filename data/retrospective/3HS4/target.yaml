@@ -1,0 +1,21 @@
+# Retrospective fixture: 3HS4 (metallo).
+# Carbonic anhydrase II (Zn²⁺) + acetazolamide (PDB 3HS4); metal-coordinated sulfonamide.
+
+target_id: RETRO_3HS4
+
+chains:
+  - chain_id: A
+    copies: 1
+    molecule_type: protein
+    sequence: |
+      HWGYGKHNGPEHWHKDFPIAKGERQSPVDIDTHTAKYDPSLKPLSVSYDQATSLRILNNG
+      HAFNVEFDDSQDKAVLKGGPLDGTYRLIQFHFHWGSLDGQGSEHTVDKKKYAAELHLVHW
+      NTKYGDFGKAVQQPDGLAVLGIFLKVGSAKPGLQKVVDVLDSIKTKGKSADFTNFDPRGL
+      LPESLDYWTYPGSLTTPPLLECVTWIVLKEPISVSSEQVLKFRKLNFNGEGEPEELMVDN
+      WRPAQPLKNRQIKASFK
+
+ligands:
+  - index: 0
+    name: AZM
+    smiles: "CC(=O)Nc1nnc(s1)S(N)(=O)=O"
+    ccd_code: AZM

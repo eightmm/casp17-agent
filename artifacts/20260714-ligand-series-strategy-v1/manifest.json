@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "run_id": "20260714-ligand-series-strategy-v1",
+  "question": "Which of CASP17 L01 and L02 should receive the first structure-guided docking smoke test, and what pre-registered panel can falsify its chemistry prior before a full screen?",
+  "plan": [
+    {
+      "id": "data-audit",
+      "description": "Verify accepted ligand inputs, provenance, chemistry strata, and deterministic panels.",
+      "status": "completed"
+    },
+    {
+      "id": "receptor-audit",
+      "description": "Inspect experimental receptor states, exact L02-to-8RBL mapping, and release dates.",
+      "status": "completed"
+    },
+    {
+      "id": "strategy-selection",
+      "description": "Select the receptor-calibration planning route and record the missing specifications that block any docking run.",
+      "status": "completed"
+    },
+    {
+      "id": "compute-boundary",
+      "description": "Record the docking gates and explicitly stop before resource-consuming docking or submission.",
+      "status": "completed"
+    },
+    {
+      "id": "independent-review",
+      "description": "Review claims, artifact traceability, and interpretation boundaries after corrections.",
+      "status": "completed"
+    }
+  ],
+  "inputs": [
+    {
+      "type": "target-library",
+      "name": "L01 accepted screening target",
+      "path": "../../data/targets/L01/screening.accepted.yaml",
+      "sha256": "ef2ed40201584ef234e780b3801b89b0be62dac719b85122711bc9d1cfa00fc5"
+    },
+    {
+      "type": "target-library",
+      "name": "L02 accepted screening target",
+      "path": "../../data/targets/L02/screening.accepted.yaml",
+      "sha256": "5c730b86dfc1adc8b1660cfbd4afeba27ec84df5b125ba3d9483a828c1905091"
+    },
+    {
+      "type": "provenance-sidecar",
+      "name": "L01 ligand standardization mapping",
+      "path": "../../data/targets/L01/screening.provenance.json",
+      "sha256": "952d3685b4e261ec9ca985b907efc68c0a8de57cc5105f0e31e2749b03b73832"
+    },
+    {
+      "type": "provenance-sidecar",
+      "name": "L02 ligand standardization mapping",
+      "path": "../../data/targets/L02/screening.provenance.json",
+      "sha256": "bcb6d88d478cdb4abb74d933c48f93636b7664d22bed51422cf193a78d9d63bc"
+    },
+    {
+      "type": "experimental-structure",
+      "name": "PDB 8WEM",
+      "path": "../../data/templates/_raw/holo_pdb_cif/8WEM.cif.gz",
+      "sha256": "ccbd7516e636b6d97348f2da5ecd3feac06bbb9d2874319f7e980f3a531b2ea0",
+      "url": "https://www.rcsb.org/structure/8WEM",
+      "accessed": "2026-07-14"
+    },
+    {
+      "type": "experimental-structure",
+      "name": "PDB 9XVH",
+      "path": "../../data/templates/_raw/holo_pdb_cif/9XVH.cif.gz",
+      "sha256": "8a7c3bfb7be5a7ddb92cea795d4a4651fabc95d9cbeb8e31409565675a2ebe93",
+      "url": "https://www.rcsb.org/structure/9XVH",
+      "accessed": "2026-07-14"
+    },
+    {
+      "type": "experimental-structure",
+      "name": "PDB 8RAQ",
+      "path": "../../data/templates/_raw/holo_pdb_cif/8RAQ.cif.gz",
+      "sha256": "528c7cb2fb276f8ae1249d55fcddff04906b80d3cf02aedca2888b43be49d981",
+      "url": "https://www.rcsb.org/structure/8RAQ",
+      "accessed": "2026-07-14"
+    },
+    {
+      "type": "experimental-structure",
+      "name": "PDB 8RBL",
+      "path": "../../data/templates/_raw/holo_pdb_cif/8RBL.cif.gz",
+      "sha256": "e47c31eaf38d2e83b30273a4827f2ef2ed15dca4dcd85f453382a89e4c994693",
+      "url": "https://www.rcsb.org/structure/8RBL",
+      "accessed": "2026-07-14"
+    },
+    {
+      "type": "hypothesis",
+      "name": "L02 supplied-form prior",
+      "value": "The supplied-formally-cationic panel has a stable-pose rate at least 20 percentage points above a non-cationic comparator in 8RBL CSO268+SAH."
+    },
+    {
+      "type": "metric",
+      "name": "L02 falsification gate",
+      "value": "Both experimental cofactor redocks must have top-1 heavy-atom RMSD <= 2.0 Angstrom; each arm needs >=14/20 geometry-valid ligands; primary-state stable-pose-rate difference must be >=20 percentage points."
+    }
+  ],
+  "code": [
+    {
+      "path": "analyze.py",
+      "sha256": "8628016bfd5ecfbe26d42f303f645d1d5696683d23e13b8020a3b8e326b6900d"
+    },
+    {
+      "path": "run_analysis.sh",
+      "sha256": "890003b2724f2772a478c0f0bcf2d205e593dd2a48ecb8fa1e8caed439c09fd0"
+    }
+  ],
+  "executions": [
+    {
+      "command": "bash artifacts/20260714-ligand-series-strategy-v1/run_analysis.sh",
+      "exit_code": 0,
+      "log": "execution.log"
+    },
+    {
+      "command": "uv run ruff check artifacts/20260714-ligand-series-strategy-v1/analyze.py",
+      "exit_code": 0,
+      "log": "verification.md"
+    },
+    {
+      "command": "uv run mypy artifacts/20260714-ligand-series-strategy-v1/analyze.py",
+      "exit_code": 0,
+      "log": "verification.md"
+    }
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "packages": ["rdkit==2026.3.1", "gemmi==0.7.5", "pydantic==2.13.3", "PyYAML==6.0.3"],
+    "hardware": "24 CPU cores, 337476833280 bytes memory, no local NVIDIA GPU reported",
+    "source_revision": "workspace is not a git repository"
+  },
+  "artifacts": [
+    {"path": "plan.md", "kind": "approved-plan", "sha256": "74fd3321f23e202117372b8717aefb93a99095222184b74af256052fe9f5ee71"},
+    {"path": "report.md", "kind": "research-report", "sha256": "b01a709956cb3367e54c2c87e260dc2f79393c7301590df43f59e077b349111d"},
+    {"path": "library_audit.json", "kind": "analysis-result", "sha256": "0038c06c430075b9d8a4db75b0f3e4038baa57b3ec471651e1fee00f8847af97"},
+    {"path": "receptor_audit.json", "kind": "analysis-result", "sha256": "ec12f7af0b6771a54f2fac835c5836a18350cecfb36228e6f3e9d4ed05e08edc"},
+    {"path": "release_audit.json", "kind": "release-audit", "sha256": "cf23bf0f5dd22e46462938f60f513ce46698f1a537ccbd06cfc52bd433528fb2"},
+    {"path": "l02_target_to_8rbl_mapping.tsv", "kind": "sequence-mapping", "sha256": "1485a54ff5ab57df1079d141cc7f808bb7f7725b878a6ce79cd2ef82a10e77e8"},
+    {"path": "l02_mapping_summary.json", "kind": "mapping-summary", "sha256": "48f3164b992b7073a10dc04b45205f1e370d8c5117c3ca9e570c0968b65a0f59"},
+    {"path": "candidate_panels.tsv", "kind": "candidate-panel", "sha256": "804687e0f572df8533171cdb8efa948bbce3b84d539ed8d7b1602fd233ca5f35"},
+    {"path": "result.json", "kind": "strategy-decision", "sha256": "7965c0e3a91239ed8c7ade4b2c72a089b4031522d62592aaff9f4132e526947e"},
+    {"path": "evidence.json", "kind": "evidence-record", "sha256": "d652adb2d978e206d0963aad9b325c166ec8c3a7b4d33da20965d46110b725a1"},
+    {"path": "compute-environment.json", "kind": "compute-environment", "sha256": "f5ba648d773a75e140865ef6ac459a4ad94edd4509ed1167d7cd5bc228e4c0e4"},
+    {"path": "execution.log", "kind": "execution-log", "sha256": "f2fc3a7813c876935b268cc4d1c6d553864f75fb5af45be4bd7da532a0ec4155"},
+    {"path": "verification.md", "kind": "verification-record", "sha256": "a5a9849fbdbbe4b6b18f6bd97e6d6f3e21bf61e6987c2369dc235f0f77569bef"},
+    {"path": "review.science.json", "kind": "independent-science-review", "sha256": "6bad404b2e966f4d75722d01ec7d3fceb7db7b89caada99f5fcad8132390ea1a"},
+    {"path": "review.deterministic.final.json", "kind": "deterministic-artifact-review", "sha256": "901c63d7d00aa05be77f85b488662475ee888b1ce79414f4d60f515898faa0df"},
+    {"path": "target_l01_official.html", "kind": "source-snapshot", "sha256": "fd3a04867979744467615fb024f10c8287610a3813390913a9432a8d14dc1e5c"},
+    {"path": "target_l02_official.html", "kind": "source-snapshot", "sha256": "18c6ce806d4bc4a5fe823e63eb4fcd4e8fd883677aa7253666cc6b141087b982"},
+    {"path": "pdb_8WEM_metadata.json", "kind": "source-snapshot", "sha256": "6b81d9f832d65dcceb3dac2eecae316fee78361c77ffb9bedf5ce80b6ce92cbe"},
+    {"path": "pdb_9XVH_metadata.json", "kind": "source-snapshot", "sha256": "01b045fafab1bb549648ade6cf223bce95cbf9fb76abec8cc7d28372c9387b47"},
+    {"path": "pdb_8RAQ_metadata.json", "kind": "source-snapshot", "sha256": "80bc77a206190ff480d237c586218be64ff490daafa142d53cd6088ac55d04e7"},
+    {"path": "pdb_8RBL_metadata.json", "kind": "source-snapshot", "sha256": "c0599041fd8b3c0e1c4c5457a8f4b756da92ac416e0607777fe3ec4b254b8663"}
+  ],
+  "claims": [
+    {
+      "id": "C1-library-panel-boundary",
+      "text": "The accepted libraries support deterministic small-panel selection, but their full panel records have no task codes and are not LG-submission-ready.",
+      "evidence": ["library_audit.json", "report.md"]
+    },
+    {
+      "id": "C2-l02-structure-state",
+      "text": "CASP L02 target C253 maps exactly to deposited 8RBL CSO268 after CSO-to-Cys normalization used only for sequence identity; 8RBL contains SAH and is the primary observed state, while 8RAQ CYS268+SAM is sensitivity-only.",
+      "evidence": ["l02_target_to_8rbl_mapping.tsv", "l02_mapping_summary.json", "receptor_audit.json", "evidence.json", "report.md"]
+    },
+    {
+      "id": "C3-pre-entry-structure-eligibility",
+      "text": "All four experimental structures used for strategy selection were released before the saved CASP target entry date.",
+      "evidence": ["release_audit.json", "target_l01_official.html", "target_l02_official.html", "pdb_8WEM_metadata.json", "pdb_9XVH_metadata.json", "pdb_8RAQ_metadata.json", "pdb_8RBL_metadata.json"]
+    },
+    {
+      "id": "C4-provisional-strategy",
+      "text": "No immediate ligand-docking screen or calibration run is selected. L02 is prioritized only for observed-state calibration-protocol specification, while L01 remains blocked on metal-aware evaluation; this is not a docking result, binding claim, or ligandability conclusion.",
+      "evidence": ["plan.md", "report.md", "result.json", "receptor_audit.json"]
+    }
+  ],
+  "review": {
+    "status": "passed",
+    "findings": [],
+    "record": "review.science.json"
+  }
+}

@@ -1,0 +1,20 @@
+# Retrospective fixture: 3PTB (standard).
+# Bovine trypsin + benzamidine; canonical small-molecule docking benchmark.
+
+target_id: RETRO_3PTB
+
+chains:
+  - chain_id: A
+    copies: 1
+    molecule_type: protein
+    sequence: |
+      IVGGYTCGANTVPYQVSLNSGYHFCGGSLINSQWVVSAAHCYKSGIQVRLGEDNINVVEG
+      NEQFISASKSIVHPSYNSNTLNNDIMLIKLKSAASLNSRVASISLPTSCASAGTQCLISG
+      WGNTKSSGTSYPDVLKCLKAPILSDSSCKSAYPGQITSNMFCAGLEGGDSCQGDSGGPVV
+      CSGKLQGIVSWGSGCAKNKPGVYTKVCNYVSWIKQTIASN
+
+ligands:
+  - index: 0
+    name: BEN
+    smiles: "NC(=N)c1ccccc1"
+    ccd_code: BEN

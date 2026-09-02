@@ -1,0 +1,28 @@
+# CASP17 RNA-ligand target R2318.
+# Desulfitobacterium hafniense (Dha) glycine riboswitch (holo). Server expires 2026-05-07.
+# Source: predictioncenter.org/casp17/target.cgi?target=R2318
+
+target_id: R2318
+
+chains:
+  - chain_id: A
+    copies: 1
+    molecule_type: rna
+    sequence: |
+      CACUGGAUGAGGUUUUCAGGAGAACAGGGUAAGCUAACCAUGAUGAACUGAAAACGGACAG
+      AACUCUGGAGAGUUCCGCAAGGACGCCGAAGGGGCAAGACAGCAAAGCUGUUCAAUCUCUC
+      AGGCAAAAGGACAGAGCG
+
+ligands:
+  - index: 0
+    name: GLY
+    smiles: "C(C(=O)O)N"
+    ccd_code: GLY
+
+affinity:
+  required: false
+  unit: aa
+
+notes: |
+  Dha glycine riboswitch holo (tandem aptamer), EM structure. 140 nt RNA + glycine.
+  Pipeline: cofold-only. Lane B/C skipped.

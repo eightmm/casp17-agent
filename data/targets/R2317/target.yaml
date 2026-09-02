@@ -1,0 +1,28 @@
+# CASP17 RNA-ligand target R2317.
+# Listeria monocytogenes (Lmo) glycine riboswitch (holo). Server expires 2026-05-07.
+# Source: predictioncenter.org/casp17/target.cgi?target=R2317
+
+target_id: R2317
+
+chains:
+  - chain_id: A
+    copies: 1
+    molecule_type: rna
+    sequence: |
+      GCGGGUGAAUGUAAGCAGAGAGACUGCGAAAAGCGGCGCCGACGGGGAAAGCAUGUAUUAU
+      GUGAAACUCUCAGGCAAAAGGAUGUUUACGGGACGCAACUCUGGAGUCAUUUUUGUGUUAC
+      GACAGGG
+
+ligands:
+  - index: 0
+    name: GLY
+    smiles: "C(C(=O)O)N"
+    ccd_code: GLY
+
+affinity:
+  required: false
+  unit: aa
+
+notes: |
+  Lmo glycine riboswitch holo (single domain), EM structure. 129 nt RNA + glycine.
+  Pipeline: cofold-only. Lane B/C skipped.

@@ -1,0 +1,26 @@
+# SLURM partition presets. Time limits respect cluster policy (per-job 32 CPUs,
+# 8 GPUs, 1 node; per-user 16 GPUs concurrent).
+# Note: never set --cpus-per-task here — that's a hard project rule.
+
+test:
+  partition: test
+  gres: "gpu:1"
+  time_limit: "02:00:00"
+  use_for: [smoke, parse, score]
+
+main:
+  partition: 6000ada
+  gres: "gpu:1"
+  time_limit: "06:00:00"
+  use_for: [boltz2, boltz2x, chai1, protenix, vina, diffdock]
+
+heavy:
+  partition: heavy
+  gres: "gpu:1"
+  time_limit: "12:00:00"
+  use_for: [af3, large_msa]
+
+cpu:
+  partition: cpu_only
+  time_limit: "1-00:00:00"
+  use_for: [mmseqs, foldseek, posebusters, lg_writer]

@@ -1,0 +1,100 @@
+# Quality preset — for hard targets (membrane, novel chemistry, low MSA depth).
+# Doubles seeds, adds secondary pocket sweep, longer DiffDock-L sampling.
+
+preset: quality
+
+search:
+  passes:
+    pass1: [axis_s, axis_l, axis_d]
+    pass2: [axis_f]
+  axis_s:
+    db: data/templates/pdb_seq.mmseqs2
+    e_value: 1.0e-4
+    max_seqs: 500
+  axis_f:
+    db: data/templates/pdb_struct.foldseek
+    prob_threshold: 0.5              # looser to catch distant folds
+    max_hits: 200
+  axis_l:
+    ligand_db: data/templates/pdb_ligand.sqlite
+    ccd_fp: data/templates/ccd_fp.parquet
+    fp_radius: 2
+    fp_bits: 2048
+    min_tanimoto: 0.30               # looser to catch chemotype analogs
+    min_mcs_ratio: 0.30
+  axis_d:
+    enabled: true
+    iterations: 5
+    bg: true
+  merge:
+    weights: { w_s: 0.30, w_f: 0.30, w_l: 0.30, consensus_lambda: 0.10 }
+    keep_top_k: 50
+  qc:
+    holo_only: true
+    require_resolution_a: 4.0        # accept lower-res for quality preset's wider net
+
+fold:
+  models: [af3, boltz2, boltz2x, chai1, protenix]
+  seeds: 10
+  samples: 5
+  partition: heavy
+  time_limit: "12:00:00"
+
+dock:
+  template:
+    enabled: true
+    keep_top_per_template: 5
+    max_total_poses: 30
+    refine:
+      tool: mmff94
+      steps: 400
+      vina_score_only: true
+  direct:
+    enabled: true
+    pocket:
+      sources: [template, cofolding, p2rank]
+      template_cluster_cutoff_a: 4.0
+      cofolding_cluster_cutoff_a: 4.0
+      cross_source_dedupe_a: 5.0   # tighter merge — keep more distinct pockets
+      max_pockets: 12              # safety cap; quality preset gets more headroom
+      box_size_a: 25.0
+      grid_spacing_a: 0.300
+      manual_hint_path: "data/targets/{target_id}/pocket_hint.yaml"
+    vina:
+      seeds: 10
+      exhaustiveness: 64
+      num_modes: 20
+    diffdock:
+      enabled: true
+      num_poses: 80
+      reranker: confidence_score
+
+score:
+  posebusters:
+    drop_on_structural_fail: true
+    keep_with_soft_warnings: true
+  consensus:
+    rmsd_cutoff_a: 1.5
+    linkage: average
+    min_cluster_size: 2
+  ranker:
+    backend: gnina
+    weights:
+      consensus: 0.55
+      ranker: 0.35
+      plddt_pocket: 0.10
+  affinity:
+    sources: [boltz2, boltz2x, vina_calibrated]
+    aggregator: log_space_mean
+    sigma_clip: 2.0
+
+submit:
+  max_models: 5
+  affnty_on_model: 1
+  validator_strict: true
+  author_code: "${CASP17_AUTHOR_CODE}"
+  method_lines:
+    - "Ensemble cofolding × extended seeds (AF3 + Boltz-2/2x + Chai-1 + Protenix)"
+    - "Template-aware ligand alignment + extended local refinement"
+    - "Multi-pocket direct docking (Vina + DiffDock-L)"
+    - "PoseBusters + consensus + GNN re-rank + log-space Kd ensemble"

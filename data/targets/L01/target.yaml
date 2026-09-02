@@ -1,0 +1,30 @@
+target_id: L01
+experiment: ligand_series
+chains:
+- chain_id: A
+  copies: 1
+  molecule_type: protein
+  sequence: VTASIDLQSVSYTDLATQLNDVSDFGKMIILKDNGFNRQVHVSMDKRTKIQLDNENVRLFNGRDKDSTSFILGDEFAVLRFYRNGESISYIAYKEAQMMNEIAEFYAAPFKKTRAINEKEAFECIYDSRTRSAGKDIVSVKINIDKAKKILNLPECDYINDYIKTPQVPHGITESQTRAVPSEPKTVYVICLRENGSTIYPNEVSAQMQDAANSVYAVHGLKRYVNFHFVLYTTEYSCPSGDAKEGLEGFTASLKSNPKAEGYDDQIYFLIRWGTWDNKILGMSWFNSYNVNTASDFEASGMSTTQLMYPGVMAHELGHILGAEHTDNSKDLMYATFTGYLSHLSEKNMDIIAKNLGWEAADGD
+ligands:
+- index: 0
+  name: '010001'
+  smiles: O=C(O)c1cc2ccccc2c(=O)s1
+  task: PA
+- index: 1
+  name: '010003'
+  smiles: c1nc(C2CCCC[NH2+]2)no1
+  task: PA
+- index: 2
+  name: '010004'
+  smiles: Clc1ccc(C2CCC[NH2+]2)cc1
+  task: PA
+affinity:
+  required: true
+  unit: lr
+notes: 'CASP17 ligand-series (fragment screen). Receptor BFT1: Bacteroides fragilis
+  toxin (fragilysin/BFT), zinc metalloprotease; HExxH-like motif near C-term (…HELGHILGAEH…).
+  Full library = 1209 fragments in data/targets/L01/ligands.smi (Ro3-like: MW median
+  ~205, max 299, HAC median 14, 14% formally charged; some HCl salts). `ligands` here
+  lists 3 single-component representatives only; the yaml is for receptor-focused
+  research, not the full-series fold. Task/affinity unit (lr) tentative — confirm
+  via gateway.'

@@ -1,0 +1,52 @@
+To: casp@predictioncenter.org
+Subject: L01/L02 phase 2 — TARGET record in per-complex files, and a duplicated L01 ligand
+
+Dear CASP organizers,
+
+Two questions about the ligand-series phase-2 submission (group 172).
+
+1. TARGET record in the per-complex model files
+
+The gateway asks for individual pose models named e.g. L010001LG987_1, tarred
+under ./L01/. The format description says the TARGET record carries "the target
+identifier from the CASP17 target table", which would be L01 — but the model name
+places the ligand id where the target token normally sits, and L01LG172_1 could
+not be unique across the 80 complexes.
+
+Should each per-complex file carry
+
+    TARGET L010001        (the ligand id, matching the model name)
+
+or
+
+    TARGET L01            (the supertarget)
+
+? We have both variants prepared and will send whichever is correct.
+
+2. Duplicated ligand and shifted ids in the phase-2 L01 SMILES file
+
+The phase-2 L01 file at target.cgi?target=L01&view=smiles now has 1210 rows,
+where the phase-1 file had 1209. The SMILES
+
+    CN1C(=O)CC(CO)C1c1cccs1
+
+appears twice, as L010356 and L010357 (both flagged TRUE), and every id from 357
+onwards is shifted by one relative to phase 1 — the phase-1 L011209 is now
+L011210. We verified the phase-1 file against two independent downloads taken on
+2026-07-08 and 2026-07-15; both are byte-identical, have 1209 rows with ids
+1-1209 and no gaps, and contain that SMILES only once (as L010356).
+
+Two consequences we would like to confirm:
+
+(a) Is the duplicate intentional (for instance, two copies of the same fragment
+    binding), in which case we will submit one complex for each id? Or is it a
+    duplicated row, in which case which id should we use?
+
+(b) Our stage-1 bind.txt files, submitted and accepted on 2026-07-28, use the
+    phase-1 numbering that was published at the time. If the stage-1 answer key
+    is keyed to the new phase-2 numbering, our predictions for ids 357 and above
+    would be scored against the wrong ligands. Could you confirm which numbering
+    the stage-1 evaluation uses?
+
+Thank you,
+CASP17 group 172

@@ -1,0 +1,29 @@
+target_id: L02
+experiment: ligand_series
+chains:
+- chain_id: A
+  copies: 1
+  molecule_type: protein
+  sequence: DISDDFFALFLDPTWVYTCAYFERDDMTLEEAQLAKVDLALDKLNLEPGMTLLDVGCGWGGALVRAVEKYDVNVIGLTLSRNHYERSKDRLAAIGTQRRAEARLQGWEEFEENVDRIVSFEAFDAFKKERYLTFFERSYDILPDDGRMLLHSLFTYDRRWLHEQGIALTMSDLRFLKFLRESIFPGGELPSEPDIVDNAQAAGFTIEHVQLLQQHYARTLDAWAANLQAARERAIAVQSEEVYNNFMHYLTGCAERFRRGLINVAQFTMTK
+ligands:
+- index: 0
+  name: '020001'
+  smiles: Cc1ccccc1CC(C)[NH3+]
+  task: PA
+- index: 1
+  name: '020002'
+  smiles: C[NH2+]CC(=O)Nc1nccs1
+  task: PA
+- index: 2
+  name: '020003'
+  smiles: CC(C)C1=C(C[NH3+])CCCO1
+  task: PA
+affinity:
+  required: true
+  unit: lr
+notes: 'CASP17 ligand-series (fragment screen). Receptor MmaA1: Mycobacterial mycolic
+  acid methyltransferase (SAM-dependent); Rossmann SAM-binding motif (…GCGWGG…). Full
+  library = 647 fragments in data/targets/L02/ligands.smi (Ro3-like: MW median ~205,
+  max 299, HAC median 14, 11% formally charged; some HCl salts). `ligands` here lists
+  3 single-component representatives only; the yaml is for receptor-focused research,
+  not the full-series fold. Task/affinity unit (lr) tentative — confirm via gateway.'

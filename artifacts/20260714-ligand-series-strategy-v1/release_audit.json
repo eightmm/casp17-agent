@@ -1,0 +1,19 @@
+{
+  "target_entry_dates": {
+    "L01": "2026-07-07",
+    "L02": "2026-07-07"
+  },
+  "pdb_release_dates": {
+    "8WEM": "2024-09-25",
+    "9XVH": "2026-01-07",
+    "8RAQ": "2024-12-11",
+    "8RBL": "2024-12-11"
+  },
+  "eligible_before_both_target_entries": {
+    "8WEM": true,
+    "9XVH": true,
+    "8RAQ": true,
+    "8RBL": true
+  },
+  "comparison_rule": "PDB initial release date must be strictly earlier than the CASP target entry date."
+}

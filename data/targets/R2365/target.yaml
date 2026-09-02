@@ -1,0 +1,31 @@
+# CASP17 RNA-ligand target R2365.
+# RNA-GTP complex (holo form). X-ray structure, 60 nt RNA + GTP.
+# All-group target. Server expired 2026-06-04, human expires 2026-06-15 (UTC).
+# Source: predictioncenter.org/casp17/target.cgi?id=113
+
+target_id: R2365
+
+chains:
+  - chain_id: A
+    copies: 1
+    molecule_type: rna
+    sequence: |
+      GGGCGGCAGUAGCCAACACGAGUACUGCUUCGGCAGUGGAACCAACGUAGUAUGCCGCCC
+
+ligands:
+  - index: 0
+    name: GTP
+    smiles: "c1nc2c(n1[C@H]3[C@@H]([C@@H]([C@H](O3)CO[P@](=O)(O)O[P@](=O)(O)OP(=O)(O)O)O)O)N=C(NC2=O)N"
+    ccd_code: GTP
+
+affinity:
+  required: false
+  unit: aa
+
+notes: |
+  RNA-GTP complex, X-ray. 60 nt RNA + GTP (guanosine triphosphate, PDB CCD GTP).
+  Pipeline: cofold-only (Boltz-2 + Boltz-2x + Chai-1 + Protenix), quality preset.
+  Lane B (template alignment) and Lane C (Vina) are protein-ligand specific and
+  are skipped for RNA targets. GTP triphosphate carries protonated phosphates in
+  the given SMILES; RDKit MDL block may emit `M  CHG` — validator accepts this
+  (see R2326/R2327/R2329 prior runs). RNA chain id rewritten to `0` at LG submit.

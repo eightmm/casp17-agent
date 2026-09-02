@@ -1,0 +1,81 @@
+target_id	role	group	paired_to	casp_id	ligand_index	smiles	mw	heavy_atoms	formal_charge	hetero_atoms
+L01	chemistry_prior	carboxyl_ZBG_prior		L010001	0	O=C(O)c1cc2ccccc2c(=O)s1	206.222	14	0	4
+L01	chemistry_prior	carboxyl_ZBG_prior		L010062	61	O=C([O-])CC[NH+]1CCCCC1	157.213	11	0	3
+L01	chemistry_prior	carboxyl_ZBG_prior		L011103	1102	O=C(O)C12CC3CC(C1)CC(C(F)(F)F)(C3)C2	248.244	17	0	5
+L01	chemistry_prior	carboxyl_ZBG_prior		L010714	713	CC(CC(=O)O)n1ccnc1	154.169	11	0	4
+L01	chemistry_prior	carboxyl_ZBG_prior		L011123	1122	O=C(O)C1CCCN1C(=O)c1ccc(Br)cc1	298.136	17	0	5
+L01	chemistry_prior	carboxyl_ZBG_prior		L010761	760	Cc1oc(C)c(C(=O)O)c1C	154.165	11	0	3
+L01	chemistry_prior	carboxyl_ZBG_prior		L010506	505	CC(C)C(C(=O)[O-])[NH+](C)C	145.202	10	0	3
+L01	chemistry_prior	carboxyl_ZBG_prior		L010860	859	O=C(O)C1SCSCS1	182.291	9	0	5
+L01	chemistry_prior	carboxyl_ZBG_prior		L010438	437	Cn1cc(C(=O)O)c(-c2ccc(F)cc2F)n1	238.193	17	0	6
+L01	chemistry_prior	carboxyl_ZBG_prior		L010786	785	CSc1nc(C)c(CC(=O)O)s1	203.288	12	0	5
+L01	chemistry_prior	carboxyl_ZBG_prior		L010240	239	COc1ccc(C2(C(=O)O)CCCC2)cc1	220.268	16	0	3
+L01	chemistry_prior	carboxyl_ZBG_prior		L010125	124	O=C(O)CCC1CCCCO1	158.197	11	0	3
+L01	chemistry_prior	carboxyl_ZBG_prior		L010020	19	Cc1ncc(C(=O)[O-])n1-c1ccccc1	201.205	15	-1	4
+L01	chemistry_prior	carboxyl_ZBG_prior		L010754	753	O=C(O)CSC(F)(F)F	160.116	9	0	6
+L01	chemistry_prior	carboxyl_ZBG_prior		L010945	944	Cc1ccc(C2C(C(=O)O)CC(=O)N2C(C)C)s1	267.350	18	0	5
+L01	chemistry_prior	carboxyl_ZBG_prior		L010850	849	O=C(O)CN1CCCCCCC1=O	185.223	13	0	4
+L01	chemistry_prior	carboxyl_ZBG_prior		L010946	945	CC(C)(C)c1ncsc1C(=O)O	185.248	12	0	4
+L01	chemistry_prior	carboxyl_ZBG_prior		L010468	467	O=C(O)C1Cc2cc(Cl)ccc2O1	198.605	13	0	4
+L01	chemistry_prior	carboxyl_ZBG_prior		L010583	582	Cc1nn(C)c(C)c1C(C)C(=O)O	182.223	13	0	4
+L01	chemistry_prior	carboxyl_ZBG_prior		L011094	1093	O=C(O)c1occc1Br	190.980	9	0	4
+L01	property_matched_control	all	L010001	L010008	7	CSc1nnc(-c2ccncc2)n1C	206.274	14	0	5
+L01	property_matched_control	all	L010062	L010480	479	COC(=O)CC1CCNCC1	157.213	11	0	3
+L01	property_matched_control	all	L011103	L010269	268	Cc1ccc(CNC(=O)N2CCOC(C)C2)cc1	248.326	18	0	4
+L01	property_matched_control	all	L010714	L010611	610	COc1cc(O)cc(OC)c1	154.165	11	0	3
+L01	property_matched_control	all	L011123	L010066	65	Cn1cc(CC(=O)N2CCOC3CCCC32)c2ccccc21	298.386	22	0	4
+L01	property_matched_control	all	L010761	L010968	967	OCCOc1ccccc1O	154.165	11	0	3
+L01	property_matched_control	all	L010506	L010035	34	Cc1nc2cc(N)ccc2[nH]1	147.181	11	0	3
+L01	property_matched_control	all	L010860	L010501	500	O=C1NCCNC1c1cccs1	182.248	12	0	4
+L01	property_matched_control	all	L010438	L010146	145	CN(C)C(=O)CN1CCCC(C(F)(F)F)C1	238.253	16	0	6
+L01	property_matched_control	all	L010786	L011207	1206	NC(=Nc1ccccc1)N1CCCCC1	203.289	15	0	3
+L01	property_matched_control	all	L010240	L010519	518	Cc1noc(C)c1NCc1cccc(F)c1	220.247	16	0	4
+L01	property_matched_control	all	L010125	L011085	1084	CCC(O)(CC)C1CCOC1	158.241	11	0	2
+L01	property_matched_control	all	L010020	L010052	51	O=C1[N-]C(=O)C(Cc2ccccc2)S1	206.246	14	-1	4
+L01	property_matched_control	all	L010754	L010792	791	Nc1ncccc1OC(F)F	160.123	11	0	5
+L01	property_matched_control	all	L010945	L010105	104	O=C(c1ccccc1)N1CCN(c2ccccn2)CC1	267.332	20	0	4
+L01	property_matched_control	all	L010850	L010505	504	c1ccc(CNc2cnccn2)cc1	185.230	14	0	3
+L01	property_matched_control	all	L010946	L010404	403	CCOC(=O)c1sc(C)nc1C	185.248	12	0	4
+L01	property_matched_control	all	L010468	L010909	908	Fc1cccc(Cl)c1-c1nn[nH]n1	198.588	13	0	6
+L01	property_matched_control	all	L010583	L010937	936	CC1CCCCC12NC(=O)NC2=O	182.223	13	0	4
+L01	property_matched_control	all	L011094	L010903	902	O=c1[nH]cc(Br)c(=O)[nH]1	190.984	9	0	5
+L02	chemistry_prior	formally_cationic_channel_prior		L020001	0	Cc1ccccc1CC(C)[NH3+]	150.245	11	1	1
+L02	chemistry_prior	formally_cationic_channel_prior		L020636	635	O=C(N1CCCCC1)N1CC[NH2+]CC1	198.290	14	1	4
+L02	chemistry_prior	formally_cationic_channel_prior		L020606	605	[NH3+]C1(C(F)(F)F)CC1	126.101	8	1	4
+L02	chemistry_prior	formally_cationic_channel_prior		L020248	247	C=CC[NH2+]C1CCCC1	126.223	9	1	1
+L02	chemistry_prior	formally_cationic_channel_prior		L020311	310	c1c2c(cc3c1OCCO3)C1(CCCC1)C[NH2+]C2	246.330	18	1	3
+L02	chemistry_prior	formally_cationic_channel_prior		L020558	557	CN(C)C(=O)CC[NH3+]	117.172	8	1	3
+L02	chemistry_prior	formally_cationic_channel_prior		L020544	543	Cc1ccc2c(c1)C1C[NH+](C)CCC1N2	203.309	15	1	2
+L02	chemistry_prior	formally_cationic_channel_prior		L020515	514	[NH3+]Cc1nc2c(s1)CCCC2	169.273	11	1	3
+L02	chemistry_prior	formally_cationic_channel_prior		L020324	323	[NH3+]CC1([NH+]2CCOCC2)CCSC1	204.339	13	2	4
+L02	chemistry_prior	formally_cationic_channel_prior		L020160	159	C1CC2[NH2+]CCOC2C1	128.195	9	1	2
+L02	chemistry_prior	formally_cationic_channel_prior		L020014	13	[NH3+]CC1C[NH2+]C1	88.154	6	2	2
+L02	chemistry_prior	formally_cationic_channel_prior		L020002	1	C[NH2+]CC(=O)Nc1nccs1	172.233	11	1	5
+L02	chemistry_prior	formally_cationic_channel_prior		L020625	624	Cn1nnc2c1CC[NH2+]C2	139.182	10	1	4
+L02	chemistry_prior	formally_cationic_channel_prior		L020314	313	Cn1cc([NH3+])ccc1=O	125.151	9	1	3
+L02	chemistry_prior	formally_cationic_channel_prior		L020185	184	c1ccc(CNC2=[NH+]CCN2)cc1	176.243	13	1	3
+L02	chemistry_prior	formally_cationic_channel_prior		L020008	7	CC1(C)Cc2cccc(OC3CC[NH2+]CC3)c2O1	248.346	18	1	3
+L02	chemistry_prior	formally_cationic_channel_prior		L020013	12	O=C(Nc1cc(Cl)ccc1Cl)C1CCC[NH2+]1	260.144	16	1	5
+L02	chemistry_prior	formally_cationic_channel_prior		L020508	507	FC(F)(F)C[NH+]1CC[NH2+]CC1	170.178	11	2	5
+L02	chemistry_prior	formally_cationic_channel_prior		L020318	317	[NH3+]Cc1ccc(CO)c(F)c1	156.180	11	1	3
+L02	chemistry_prior	formally_cationic_channel_prior		L020295	294	C[NH2+]C(C)c1ccc(S(C)(=O)=O)cc1	214.310	14	1	4
+L02	property_matched_control	all	L020001	L020512	511	c1csc(-c2cc[nH]n2)c1	150.206	10	0	3
+L02	property_matched_control	all	L020636	L020456	455	Cc1nc(CSC2CCCC2)no1	198.291	13	0	4
+L02	property_matched_control	all	L020606	L020291	290	OCCCc1c[nH]cn1	126.159	9	0	3
+L02	property_matched_control	all	L020248	L020201	200	c1nc2n(n1)CCCN2	124.147	9	0	4
+L02	property_matched_control	all	L020311	L020219	218	Cc1cc(CN2CC(n3nc(C)cc3C)C2)on1	246.314	18	0	5
+L02	property_matched_control	all	L020558	L020011	10	Cc1cc(C)c(N)c(C)n1	136.198	10	0	2
+L02	property_matched_control	all	L020544	L020430	429	CSc1nc(C)c(CC(=O)O)s1	203.288	12	0	5
+L02	property_matched_control	all	L020515	L020329	328	CC(=O)Nc1cc(C)c(C)s1	169.249	11	0	3
+L02	property_matched_control	all	L020324	L020608	607	c1ccc([C@H]2CN3CCSC3=N2)cc1	204.298	14	0	3
+L02	property_matched_control	all	L020160	L020509	508	CCn1ccnc1C(=O)[O-]	139.134	10	-1	4
+L02	property_matched_control	all	L020014	L020537	536	CS(C)=O	78.136	4	0	2
+L02	property_matched_control	all	L020002	L020132	131	Cc1cccc(Cn2cccc2)n1	172.231	13	0	2
+L02	property_matched_control	all	L020625	L020006	5	Cc1nc2cc(N)ccc2[nH]1	147.181	11	0	3
+L02	property_matched_control	all	L020314	L020065	64	C#CCOc1cccc(F)c1	150.152	11	0	2
+L02	property_matched_control	all	L020185	L020425	424	Cc1nn(C)c2ncc(CN)cc12	176.223	13	0	4
+L02	property_matched_control	all	L020008	L020259	258	Cc1cc(C(=O)N2CCC3CCCCC3C2)no1	248.326	18	0	4
+L02	property_matched_control	all	L020013	L020265	264	Cc1cccnc1NC(=O)NC1CCN(C2CC2)C1	260.341	19	0	5
+L02	property_matched_control	all	L020508	L020377	376	OC(C1CCCO1)C(F)(F)F	170.130	11	0	5
+L02	property_matched_control	all	L020318	L020131	130	c1ccc(-c2cccnc2)nc1	156.188	12	0	2
+L02	property_matched_control	all	L020295	L020140	139	Cc1cccc(NS(=O)(=O)N(C)C)c1	214.290	14	0	5

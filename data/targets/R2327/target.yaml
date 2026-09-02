@@ -1,0 +1,27 @@
+# CASP17 RNA-ligand target R2327.
+# Histidine binding aptamer (holo form). Server-only, expires 2026-05-13.
+# Source: predictioncenter.org/casp17/target.cgi?target=R2327
+
+target_id: R2327
+
+chains:
+  - chain_id: A
+    copies: 1
+    molecule_type: rna
+    sequence: |
+      GGCAUCGGAAAGUGGGUUGAUGUAAGUAACAGGCGAUGCC
+
+ligands:
+  - index: 0
+    name: HIS
+    smiles: "c1c([nH+]c[nH]1)C[C@@H](C(=O)O)N"
+    ccd_code: HIS
+
+affinity:
+  required: false
+  unit: aa
+
+notes: |
+  In vitro selected histidine-binding RNA aptamer, EM structure. 40 nt RNA + L-His.
+  Pipeline: cofold-only (Boltz-2 + Chai-1 + Protenix). Lane B (template alignment)
+  and Lane C (Vina) are protein-ligand specific and are skipped for RNA targets.

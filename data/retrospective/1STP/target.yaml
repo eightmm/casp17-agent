@@ -1,0 +1,28 @@
+# Retrospective fixture: 1STP (streptavidin chain A + biotin BTN).
+# Holo crystal structure available — used to backtest CASP17_own pipeline
+# end-to-end after RNA-related changes.
+
+target_id: RETRO_1STP
+
+chains:
+  - chain_id: A
+    copies: 1
+    molecule_type: protein
+    sequence: |
+      AEAGITGTWYNQLGSTFIVTAGADGALTGTYESAVGNAESRYVLTGRYDSAPATDGSGTAL
+      GWTVAWKNNYRNAHSATTWSGQYVGGAEARINTQWLLTSGTTEANAWKSTLVGHDTFTKV
+
+ligands:
+  - index: 0
+    name: BTN
+    smiles: "OC(=O)CCCCC1SCC2NC(=O)NC12"
+    ccd_code: BTN
+
+affinity:
+  required: false
+  unit: aa
+
+notes: |
+  Streptavidin (chain A, 121 res) bound to biotin (BTN, 16 heavy atoms).
+  Crystal structure: PDB 1STP. Used for end-to-end smoke + LG writer
+  regression after RNA-ligand pipeline changes.
