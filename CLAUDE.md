@@ -45,7 +45,7 @@ uv run casp17 submit <target> # build LG file
   Tool wrappers must resolve binaries via `casp17.runtime.env` (which checks
   `external/bin/` first, env override second). Never hardcode `/usr/bin/...`.
 - **Never run GPU code on the master node.** No CUDA driver here. Use `srun` / `sbatch` for anything that touches torch CUDA, JAX CUDA, autodock-gpu, or cuequivariance.
-- **Never call bare `python` / `python3`.** Always the absolute venv path: `/home/jaemin/project/CASP17_own/.venv/bin/python` or `uv run …`.
+- **Never call bare `python` / `python3`.** Always the absolute venv path: `$REPO_ROOT/.venv/bin/python` or `uv run …`.
 - **Never specify `--cpus-per-task` / `-c` in SBATCH** unless the user explicitly asks.
 - **Use `uv` for everything** (no pip, no `python -m venv`).
 - **All explanations in Korean.** Code, identifiers, and commit messages stay in English.
@@ -57,8 +57,8 @@ Only on a compute node:
 
 ```bash
 # interactive
-srun --partition=6000ada --gres=gpu:1 --time=00:30:00 \
-     /home/jaemin/project/CASP17_own/.venv/bin/python tests/integration/test_fold_smoke.py
+srun --partition=gpu --gres=gpu:1 --time=00:30:00 \
+     $REPO_ROOT/.venv/bin/python tests/integration/test_fold_smoke.py
 
 # batch
 sbatch slurm/cofolding.sbatch L1000
@@ -104,7 +104,7 @@ For trivial edits (one file, < 30 lines), do it directly.
 
 ## Don'ts
 
-- Don't reference `/home/jaemin/project/CASP17/` or any other local repo for code.
+- Don't reference any other local CASP repo for code.
   This project is intentionally bootstrapped from scratch.
 - Don't add fallbacks or backwards-compat shims — there is no prior version.
 - Don't write speculative tooling. Build the next stage when its inputs exist.

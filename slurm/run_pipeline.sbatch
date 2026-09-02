@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=casp17-run
-#SBATCH --partition=6000ada
+#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --time=12:00:00
 #SBATCH --output=logs/slurm/run-%j.out

@@ -18,7 +18,7 @@
     }
   },
   "vina": {
-    "binary": "/home/jaemin/project/CASP17_own/external/bin/vina",
+    "binary": "./external/bin/vina",
     "version": "AutoDock Vina v1.2.7",
     "exhaustiveness": 8,
     "num_modes": 3,

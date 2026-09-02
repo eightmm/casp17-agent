@@ -1,6 +1,6 @@
 .PHONY: help sync lock test lint fmt typecheck status clean retrospective
 
-PY := /home/jaemin/project/CASP17_own/.venv/bin/python
+PY := $(CURDIR)/.venv/bin/python
 UV := uv
 
 help:  ## list targets

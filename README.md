@@ -5,24 +5,45 @@ Inputs are protein sequences + ligand SMILES; outputs are validated CASP17 LG-fo
 
 CASP17 modeling season: **2026-04-27 → 2026-08-31** (per `predictioncenter.org/casp17`).
 
-## Provenance — who wrote this
+## Provenance — an agent built this, an agent ran it
 
-Every design decision, every line of pipeline code, and every model-selection call in
-this repository was made by a Claude Opus model, not by a human. The work ran across
-the CASP17 modeling season and moved forward through Opus releases as they shipped:
-the bootstrap and Lane A/B architecture were laid down by **Opus 4.7**, the mid-season
-work (Lane C, the ranker, the automated target watcher, the ligand-series targets) by
-the Opus 4.x line that followed, and the late-season targets and the phase-2 format
-rewrite by **Opus 5**. The human operator supplied targets, cluster access, and the
-decision to submit — never the method.
+**No human wrote any of the method.** Every line of this pipeline, every
+architectural decision, every model-selection call, and every scoring weight was
+produced by a Claude Opus model. The work spans the full CASP17 modeling season
+and moved through Opus releases as they shipped — **Opus 4.7** laid down the
+bootstrap and the Lane A/B architecture, the Opus 4.x line that followed added
+Lane C, the consensus ranker, the automated target watcher and the ligand-series
+path, and **Opus 5** carried the late-season targets and the phase-2 format
+rewrite.
 
-That means the submissions in `submissions/` are the output of an LLM's own choices:
-which co-folding models to ensemble, how to weight consensus, when to trust a template
-over a cofolder, which pose to rank first. The predictions were submitted to
-`predictioncenter.org/casp17` under CASP group 172.
+The agent did not stop at writing code. It **operated** the entry:
 
-The registration code in `AUTHOR` records and in `config/watch.example.yaml` has been
-replaced with a `XXXX-XXXX-XXXX` placeholder; set your own before running `casp17 submit`.
+| Step | Who |
+|------|-----|
+| Detect a newly released CASP target and parse its spec | agent (`casp17 watch`) |
+| Research the target — function, homologs, catalytic residues, ligand bioactivity | agent (headless `claude -p` over vendored science-skills) |
+| Choose co-folders, pocket priors, docking lanes, ranking weights | agent |
+| Dispatch the SLURM jobs and reconcile them when they finish | agent (`casp17 watch-reconcile`) |
+| Validate the pose scientifically against holo structures + literature | agent (`casp17 validate-results`) |
+| Build and validate the LG file | agent (`casp17 submit`) |
+| Fire the submission POST to predictioncenter.org | **human-gated by design** |
+
+The human operator's remaining job was to supply the target spec and cluster
+access, and to authorize the final POST. That last gate is deliberate, not a
+missing feature: a successful POST publishes a prediction to a live competition
+and cannot be undone, so `watch/submit.py` defaults to `dry_run` and the watcher
+only ever *stages* the request unless auto-submission is explicitly enabled and
+the science verdict is not `fail`. For most targets the agent prepared a
+submission that a human released unchanged; the two-stage ligand-series targets
+(L01/L02) needed manual upload because the organizers changed the format
+mid-season.
+
+So the predictions in `submissions/` are an LLM's own answers, produced by an
+LLM's own method, under an LLM's own quality gates — and submitted to CASP17
+under group 172.
+
+The registration code in `AUTHOR` records and in `config/watch.example.yaml` is a
+`XXXX-XXXX-XXXX` placeholder; set your own before running `casp17 submit`.
 
 ## Strategy at a glance
 
@@ -66,6 +87,50 @@ Why three tracks: AF3-class cofolders dominated CASP16 baselines, but template-b
 docking won the actual competition (ClusPro 0.69 lDDT-PLI). Direct docking adds
 diversity for novel chemistries where neither extreme works. Consensus is the rescue
 when any single track fails.
+
+## Research-driven pose selection
+
+The part of this pipeline that is not standard practice: an agent researches the
+target's *biology* before folding, and that research is converted into coordinates
+the docking stage actually docks into. Full write-up in
+[`docs/research_pose_selection.md`](docs/research_pose_selection.md).
+
+**Pass 1, pre-fold** — `casp17 research <target>` runs a headless agent over the
+vendored science-skills and writes `runs/<t>/research/research.json`: the homolog
+UniProt/PDB entries, the **catalytic residues in target numbering**, and a
+`covalent_suspicion` flag. The watcher fires this automatically for every newly
+released target.
+
+**The bridge** — `research/pocket_prior.py` grounds those residue names onto the
+folded models and emits pocket centres on the chemically relevant atom (SER OG,
+CYS SG, HIS NE2, … falling back to CA). This is deterministic: gemmi lookup, no
+LLM, no network, and fail-open if there is no briefing. Those centres join the
+template / co-folding / p2rank / manual candidates in `detect_pockets`, so
+functional knowledge competes with geometry on equal terms instead of sitting in
+a report.
+
+**One frame** — every pocket centre is transformed into the Lane C docking
+receptor's frame before detection (ADR-0002). Before that fix, template centres
+were still in each template's crystal frame — on T2409 the top template centre was
+`(20.8, 42.5, 96.8)` against a docking-frame `Ser157 OG` at `(2.4, -5.5, 5.2)`, so
+Vina was docking the strongest prior into empty space.
+
+**Ranking** — `LSCORE = 0.60·consensus + 0.30·ranker + 0.10·pocket_pLDDT`, where
+consensus is 70 % cluster size and 30 % *source diversity*: a pose that Lane A,
+Lane B and Lane C independently agree on outranks a bigger single-lane cluster.
+
+**Gates** — PoseBusters validity, a **stereo gate** that catches co-folders
+emitting the mirror image of a chiral ligand (right pocket, right 2D graph,
+inverted stereocentre — chemically the wrong compound, and nothing else in the
+pipeline notices), torsional strain, metal coordination, and PLIP contacts.
+
+**Pass 2, post-run** — `casp17 validate-results <target>` spawns a second agent
+that judges the *submitted* pose against known holo structures and the literature:
+catalytic-proximity distance, covalent-warhead geometry, and whether the top pose
+sits in the pocket that actually holds the catalytic residue. Advisory by
+construction — it writes `runs/<t>/validation/verdict.json` and can recommend a
+re-run, but never mutates a finished run. The watcher does refuse auto-submission
+on a `fail` verdict.
 
 ## Quick start
 
@@ -111,7 +176,8 @@ Master node alone (no GPU) still produces a Lane B-only LG via
 .
 ├── src/casp17/        # python package (no GPU code on master node)
 ├── configs/           # pipeline + model + slurm presets
-├── docs/              # pipeline.md, lg_format.md, casp16_notes.md, setup.md, roadmap.md
+├── docs/              # pipeline.md, research_pose_selection.md, lg_format.md, casp16_notes.md, setup.md
+│   └── decisions/     # ADRs (pocket frame, post-fold research)
 ├── scripts/           # one-shot bridges (Python, called by SLURM jobs)
 ├── slurm/             # SBATCH templates per stage
 ├── tests/             # unit / integration / fixtures
@@ -134,15 +200,18 @@ The repo is **self-contained** — no system packages, no global installs.
 See `docs/setup.md` for the install/build workflow and `docs/pipeline.md` for
 the deep architecture dive.
 
-## Environment
+## Running on a cluster
 
-- **Master node**: no CUDA. Used for parsing, scoring, submission, orchestration.
-- **SLURM partitions**:
-  - `test` (default, 2h, 2080Ti/A5000) — smoke tests
-  - `6000ada` (30d, RTX 6000 Ada) — main folding/docking workhorse
-  - `heavy` (30d, H100/6000Pro) — large MSAs / AF3 with templates
-- **Python**: 3.12 via `uv`. All scripts called via the venv interpreter — never bare `python`.
-- **Tracking**: Weights & Biases project `casp17`, run name = `<target>-<preset>-<stage>`.
+GPU stages (co-folding, DiffDock-L, AutoDock-GPU, GNINA) never run on the login
+node — they are dispatched through SLURM. The files under `slurm/` are **site
+templates**: edit `--partition`, `--time`, and `--gres` for your own cluster
+before use, and adjust the stage→partition map in `configs/slurm/partitions.yaml`.
+Nothing else in the pipeline is cluster-specific; `casp17 run <yaml> --skip fold`
+completes a template-only (Lane B) prediction on a CPU-only machine.
+
+Python is 3.12 via `uv`. Every tool binary, venv, and weight file resolves through
+`casp17.runtime.env` under `external/` — the tree is self-contained and no step
+depends on a system install.
 
 ## Status
 

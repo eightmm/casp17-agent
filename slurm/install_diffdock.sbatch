@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=casp17-install-diffdock
-#SBATCH --partition=test
+#SBATCH --partition=gpu-short
 #SBATCH --gres=gpu:1
 #SBATCH --time=01:00:00
 #SBATCH --output=logs/slurm/install_diffdock-%j.out

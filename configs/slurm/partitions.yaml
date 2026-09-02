@@ -3,24 +3,24 @@
 # Note: never set --cpus-per-task here — that's a hard project rule.
 
 test:
-  partition: test
+  partition: gpu-short
   gres: "gpu:1"
   time_limit: "02:00:00"
   use_for: [smoke, parse, score]
 
 main:
-  partition: 6000ada
+  partition: gpu
   gres: "gpu:1"
   time_limit: "06:00:00"
   use_for: [boltz2, boltz2x, chai1, protenix, vina, diffdock]
 
 heavy:
-  partition: heavy
+  partition: gpu-large
   gres: "gpu:1"
   time_limit: "12:00:00"
   use_for: [af3, large_msa]
 
 cpu:
-  partition: cpu_only
+  partition: cpu
   time_limit: "1-00:00:00"
   use_for: [mmseqs, foldseek, posebusters, lg_writer]

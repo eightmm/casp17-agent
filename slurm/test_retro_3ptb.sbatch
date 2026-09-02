@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=casp17-retro-3ptb
-#SBATCH --partition=test
+#SBATCH --partition=gpu-short
 #SBATCH --gres=gpu:1
 #SBATCH --time=01:30:00
 #SBATCH --output=logs/slurm/retro_3ptb-%j.out

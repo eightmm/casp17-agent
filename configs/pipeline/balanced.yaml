@@ -39,7 +39,7 @@ fold:
   models: [af3, boltz2, boltz2x, chai1, protenix]
   seeds: 5
   samples: 5
-  partition: 6000ada
+  partition: gpu
   time_limit: "06:00:00"
 
 dock:

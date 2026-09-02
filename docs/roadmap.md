@@ -85,7 +85,7 @@ Exit gate: lDDT-PLI ≥ 0.65 mean on CASP15+16 held-out targets.
 | Risk                                              | Mitigation                                         |
 |---------------------------------------------------|----------------------------------------------------|
 | AF3 weights gated by request form                 | start with Boltz-2 + Chai-1; OpenFold-3 fallback   |
-| GPU queue contention on `6000ada`                 | use `heavy` for AF3, `test` for smoke              |
+| GPU queue contention on the main GPU partition   | use a large-memory partition for AF3, a short one for smoke |
 | Submission-format change vs CASP16                | re-fetch `predictioncenter.org/casp17/format` weekly until first submission |
 | Single-target pipeline failure burns the window   | resilient stages; manual override path documented  |
 | Membrane / novel chemistry targets                | flag list + manual lane-B-only mode                |

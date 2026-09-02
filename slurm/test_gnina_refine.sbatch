@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=casp17-test-gninaflex
-#SBATCH --partition=test
+#SBATCH --partition=gpu-short
 #SBATCH --gres=gpu:1
 #SBATCH --time=00:30:00
 #SBATCH --output=logs/slurm/test_gninaflex-%j.out

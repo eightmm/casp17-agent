@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=casp17-install-boltz
-#SBATCH --partition=test
+#SBATCH --partition=gpu-short
 #SBATCH --gres=gpu:1
 #SBATCH --time=02:00:00
 #SBATCH --output=logs/slurm/install_boltz-%j.out

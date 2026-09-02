@@ -4,6 +4,10 @@ This document is the source of truth for stage boundaries, inputs/outputs, and
 design rationale. Every stage runs as a SLURM job (or a chain of jobs) and writes
 into `runs/<target>/<stage>/`. The orchestrator is `casp17 run`.
 
+For how the agent's pre-fold target research becomes a pocket the docking stage
+actually docks into — and how the surviving poses are ranked and gated — see
+[`research_pose_selection.md`](research_pose_selection.md).
+
 ## Overview
 
 ```

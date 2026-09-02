@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 RUN_DIR="$ROOT/artifacts/20260714-ligand-series-strategy-v1"
-PLUGIN_ROOT="/home/jaemin/.codex/plugins/cache/codex-science/codex-science/0.1.0+codex.20260712065857"
+PLUGIN_ROOT="${CODEX_SCIENCE_PLUGIN_ROOT:?set to the codex-science plugin path}"
 
 cd "$ROOT"
 {
