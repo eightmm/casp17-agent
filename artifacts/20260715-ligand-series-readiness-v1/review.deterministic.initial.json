@@ -1,9 +1,0 @@
-{
-  "findings": [
-    {
-      "code": "incomplete-plan",
-      "message": "Plan step is not complete: independent-review"
-    }
-  ],
-  "status": "findings"
-}

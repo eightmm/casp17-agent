@@ -94,3 +94,10 @@ config/watch.yaml
 
 # Unredacted originals kept for local recovery only — must never be published.
 .redact-backup/
+
+# Derived / third-party artefacts kept out of the published repo.
+data/targets/**/*.msa.csv
+artifacts/**/*.html
+artifacts/20260715-l02-vina-smoke-v1/
+artifacts/**/review.deterministic*.json
+artifacts/**/compute-environment.json
