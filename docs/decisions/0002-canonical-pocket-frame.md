@@ -2,7 +2,7 @@
 
 - **Date:** 2026-07-06
 - **Status:** Accepted
-- **Decider:** sjm (you@example.org)
+- **Decider:** sjm (sjm0775@snu.ac.kr)
 - **Stage:** dock (pocket detection → Lane C)
 
 ## Context

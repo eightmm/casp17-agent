@@ -59,7 +59,7 @@ def test_state_roundtrip(tmp_path: Path) -> None:
 
 
 def test_submit_cmd_format() -> None:
-    cmd = build_submit_cmd(Path("submissions/R2390.lg"), "you@example.org")
-    assert cmd.startswith("curl -sS -F email=you@example.org")
+    cmd = build_submit_cmd(Path("submissions/R2390.lg"), "sjm0775@snu.ac.kr")
+    assert cmd.startswith("curl -sS -F email=sjm0775@snu.ac.kr")
     assert '-F prediction_file="@submissions/R2390.lg"' in cmd
     assert cmd.endswith("https://predictioncenter.org/casp17/submit")
