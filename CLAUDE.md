@@ -60,8 +60,8 @@ Only on a compute node:
 srun --partition=gpu --gres=gpu:1 --time=00:30:00 \
      $REPO_ROOT/.venv/bin/python tests/integration/test_fold_smoke.py
 
-# batch
-sbatch slurm/cofolding.sbatch L1000
+# batch — site-local job scripts, not published with this repo
+sbatch <your-cofolding-script> L1000
 ```
 
 Tests that require CUDA must be marked `@pytest.mark.gpu` so `make test` skips them on master.

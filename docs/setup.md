@@ -87,8 +87,10 @@ uv run casp17 run data/targets/<id>/target.yaml --skip fold
 GPU node (full Lane A cofold + Lane B + Lane C):
 
 ```
-sbatch slurm/install_boltz.sbatch       # one-time
-sbatch slurm/run_pipeline.sbatch data/targets/<id>/target.yaml --enable-lane-c
+# GPU stages must run on a compute node. The batch scripts that wrapped these
+# on the development cluster are site-local and not published; call the CLI
+# directly from whatever job script your scheduler uses.
+uv run casp17 run data/targets/<id>/target.yaml --enable-lane-c
 ```
 
 ## Verifying the install

@@ -1,7 +1,8 @@
 """SLURM dispatch and pipeline-recipe selection for the watcher.
 
 The watcher never runs GPU code on the master node — it shells out to ``sbatch``
-with ``slurm/run_pipeline.sbatch``. Recipe selection follows the project rule:
+with the site-local batch script named by ``sbatch_script`` in the watcher
+config (not shipped with this repo). Recipe selection follows the project rule:
 RNA/DNA-only targets skip the search/dock stages (mmseqs ORF extraction segfaults
 on nucleic-acid queries), everything else runs the full pipeline.
 """

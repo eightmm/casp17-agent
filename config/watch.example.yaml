@@ -9,6 +9,8 @@ email: "you@example.org"       # must match the registered server domain
 
 # Pipeline.
 preset: "quality"                 # fast | balanced | quality
+# Site-local batch script that runs `casp17 run` on a GPU node. Not shipped
+# with the repo — point this at your own scheduler wrapper.
 sbatch_script: "slurm/run_pipeline.sbatch"
 
 # Paths (relative to repo root).

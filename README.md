@@ -23,7 +23,7 @@ The agent did not stop at writing code. It **operated** the entry:
 | Detect a newly released CASP target and parse its spec | agent (`casp17 watch`) |
 | Research the target — function, homologs, catalytic residues, ligand bioactivity | agent (headless `claude -p` over vendored science-skills) |
 | Choose co-folders, pocket priors, docking lanes, ranking weights | agent |
-| Dispatch the SLURM jobs and reconcile them when they finish | agent (`casp17 watch-reconcile`) |
+| Dispatch the GPU jobs and reconcile them when they finish | agent (`casp17 watch-reconcile`) |
 | Validate the pose scientifically against holo structures + literature | agent (`casp17 validate-results`) |
 | Build and validate the LG file | agent (`casp17 submit`) |
 | Fire the submission POST to predictioncenter.org | **human-gated by design** |
@@ -151,15 +151,13 @@ uv run python scripts/build_ligand_db.py     # ccd_fp.parquet + pdb_ligand.sqlit
 uv run python scripts/build_sequence_db.py   # pdb_seq.mmseqs2
 uv run python scripts/build_structure_db.py  # pdb_struct.foldseek
 
-# 3. cofolders (GPU node)
-sbatch slurm/install_boltz.sbatch
-sbatch slurm/install_chai1.sbatch
-sbatch slurm/install_protenix.sbatch
+# 3. cofolders (GPU node — run these under your own job scheduler)
+uv run casp17 doctor --lane fold          # shows what each cofolder still needs
 
 # 4. scaffold + run a target
 uv run casp17 init L1234                     # creates data/targets/L1234/target.yaml
 $EDITOR data/targets/L1234/target.yaml       # paste sequence + SMILES
-sbatch slurm/run_pipeline.sbatch data/targets/L1234/target.yaml --enable-lane-c
+uv run casp17 run data/targets/L1234/target.yaml --enable-lane-c
 
 # 5. inspect + submit
 uv run casp17 status L1234                   # manifest summary
@@ -168,18 +166,17 @@ uv run casp17 validate-submission submissions/L1234.lg
 ```
 
 Master node alone (no GPU) still produces a Lane B-only LG via
-`casp17 run <yaml> --skip fold` — useful for sanity-checking before SLURM.
+`casp17 run <yaml> --skip fold` — useful for sanity-checking before a GPU run.
 
 ## Project layout
 
 ```
 .
 ├── src/casp17/        # python package (no GPU code on master node)
-├── configs/           # pipeline + model + slurm presets
+├── configs/           # pipeline + model presets
 ├── docs/              # pipeline.md, research_pose_selection.md, lg_format.md, casp16_notes.md, setup.md
 │   └── decisions/     # ADRs (pocket frame, post-fold research)
-├── scripts/           # one-shot bridges (Python, called by SLURM jobs)
-├── slurm/             # SBATCH templates per stage
+├── scripts/           # one-shot bridges (Python, called by the job scheduler)
 ├── tests/             # unit / integration / fixtures
 ├── data/              # target specs + template DBs (gitignored except markers)
 │   └── templates/
@@ -200,33 +197,28 @@ The repo is **self-contained** — no system packages, no global installs.
 See `docs/setup.md` for the install/build workflow and `docs/pipeline.md` for
 the deep architecture dive.
 
-## Running on a cluster
-
-GPU stages (co-folding, DiffDock-L, AutoDock-GPU, GNINA) never run on the login
-node — they are dispatched through SLURM. The files under `slurm/` are **site
-templates**: edit `--partition`, `--time`, and `--gres` for your own cluster
-before use, and adjust the stage→partition map in `configs/slurm/partitions.yaml`.
-Nothing else in the pipeline is cluster-specific; `casp17 run <yaml> --skip fold`
-completes a template-only (Lane B) prediction on a CPU-only machine.
-
-Python is 3.12 via `uv`. Every tool binary, venv, and weight file resolves through
-`casp17.runtime.env` under `external/` — the tree is self-contained and no step
-depends on a system install.
-
 ## Status
 
-CASP17 modeling season **closed 2026-08-31**. The pipeline ran to completion; the files
-in `submissions/` are what was actually sent.
+CASP17 modeling season **closed 2026-08-31**. `submissions/` holds exactly one
+file per target — the final version that was submitted, as recorded in the
+watcher's state.
 
 | Category | Targets |
 |----------|---------|
 | Protein-ligand (LG) | T2383, T2409, T2410, T2411, T2412, T2413, T2413v1, T2414, T2414v1, T2451, T2455 |
 | RNA-ligand (LG) | R2314, R2317, R2318, R2326, R2327, R2328, R2329, R2330, R2365, R2387, R2390, M2415 |
 | Solvent shell (TS) | R2386 |
-| Ligand series, 2-stage | L01, L02 (`*.bind.txt` screening + phase-2 poses) |
+| Ligand series, 2-stage | L01, L02 — stage-1 `*LG172.bind.txt`, stage-2 `*LG172.tgz` |
 
-`runs/` trees are not published — they are ~150 GB of intermediate poses. Re-derive any
-target with `sbatch slurm/run_pipeline.sbatch data/targets/<T>/target.yaml`.
+Intermediate variants, superseded drafts, and the run trees under `runs/`
+(~150 GB of poses) are not published. Re-derive any target with
+`casp17 run data/targets/<T>/target.yaml`.
 
-See `docs/roadmap.md` for the dated work plan and `docs/casp16_notes.md` for the prior-round
-analysis that shaped the design.
+The two-stage ligand-series targets needed their own path: stage-1 binder calls
+went through the normal endpoint, but the stage-2 tarballs had to go up by hand
+through a login-gated gateway after the organizers rewrote the format mid-season.
+See [`docs/ligand_series_phase2.md`](docs/ligand_series_phase2.md).
+
+See `docs/roadmap.md` for the dated work plan, `docs/research_pose_selection.md`
+for the method's distinguishing part, and `docs/casp16_notes.md` for the
+prior-round analysis that shaped the design.

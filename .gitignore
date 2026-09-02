@@ -87,6 +87,8 @@ runs_znvalidate/
 # Submission working dirs and archives — the shipped .lg/.bind.txt/.ts files are tracked instead.
 submissions/*_phase2/
 submissions/*.tgz
+!submissions/L01LG172.tgz
+!submissions/L02LG172.tgz
 *.bak
 
 # Live watcher config carries the real CASP registration code — ship watch.example.yaml instead.
@@ -101,3 +103,18 @@ artifacts/**/*.html
 artifacts/20260715-l02-vina-smoke-v1/
 artifacts/**/review.deterministic*.json
 artifacts/**/compute-environment.json
+
+# submissions/ holds ONLY the final submitted file per target.
+submissions/EXAMPLE_T1.lg
+submissions/T2383.balanced.lg
+submissions/T2383.novina-valid.lg
+submissions/T2383.quality-novina.lg
+submissions/R2386.v2.ts
+submissions/R2386.v3.ts
+submissions/L01.lg
+submissions/L02.lg
+submissions/organizer_query.txt
+
+# Cluster-specific job scripts and partition presets are not published.
+slurm/
+configs/slurm/
