@@ -24,7 +24,7 @@ echo "[chai1] creating venv at $VENV (python $PYTHON_VERSION)"
 uv venv --python "$PYTHON_VERSION" "$VENV"
 
 echo "[chai1] installing $CHAI_SPEC into $VENV"
-VIRTUAL_ENV="$VENV" uv pip install --python "$VENV/bin/python" "$CHAI_SPEC"
+VIRTUAL_ENV="$VENV" uv pip install --python "$VENV/bin/python" -c "$REPO_ROOT/scripts/install/locks/chai1.txt" "$CHAI_SPEC"
 
 echo "[chai1] verifying"
 # chai-lab exposes a Typer CLI as `chai-lab`; verify importability so the

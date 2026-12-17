@@ -33,9 +33,15 @@ rm -rf "$SRC_DIR"
 mkdir -p "$SRC_DIR"
 tar -xzf "$ARCHIVE" -C "$SRC_DIR" --strip-components=1
 
-# `prank` is a shell wrapper that calls java. Symlink it from external/bin/.
-ln -sf "$SRC_DIR/prank" "$TARGET"
-chmod +x "$SRC_DIR/prank"
+# Wrapper puts external/bin (portable java, see jdk.sh) ahead of PATH.
+rm -f "$TARGET"
+cat > "$TARGET" <<'WRAPPER'
+#!/usr/bin/env bash
+BIN="$(cd "$(dirname "$0")" && pwd)"
+export PATH="$BIN:$PATH"
+exec "$BIN/../src/p2rank/prank" "$@"
+WRAPPER
+chmod +x "$TARGET" "$SRC_DIR/prank"
 
 echo "[p2rank] installed:"
 "$TARGET" --version 2>&1 | head -1 || true

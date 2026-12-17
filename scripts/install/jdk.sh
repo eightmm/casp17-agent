@@ -13,9 +13,9 @@ CACHE_DIR="$EXTERNAL/cache"
 JDK_DIR="$EXTERNAL/jdk"
 
 # Pin to a Temurin LTS release that has a Linux x64 hotspot tarball published.
-JDK_VERSION="${JDK_VERSION:-21.0.4+7}"
-JDK_VERSION_TAG="${JDK_VERSION_TAG:-jdk-21.0.4%2B7}"
-URL="${JDK_URL:-https://github.com/adoptium/temurin21-binaries/releases/download/${JDK_VERSION_TAG}/OpenJDK21U-jdk_x64_linux_hotspot_21.0.4_7.tar.gz}"
+JDK_VERSION="${JDK_VERSION:-21.0.5+11}"
+JDK_VERSION_TAG="${JDK_VERSION_TAG:-jdk-21.0.5%2B11}"
+URL="${JDK_URL:-https://github.com/adoptium/temurin21-binaries/releases/download/${JDK_VERSION_TAG}/OpenJDK21U-jdk_x64_linux_hotspot_21.0.5_11.tar.gz}"
 
 mkdir -p "$BIN_DIR" "$CACHE_DIR"
 

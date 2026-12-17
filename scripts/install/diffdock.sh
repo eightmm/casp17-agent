@@ -13,7 +13,7 @@ CACHE_DIR="$EXTERNAL/cache/diffdock"
 
 PYTHON_VERSION="${DIFFDOCK_PYTHON:-3.10}"
 DIFFDOCK_REPO="${DIFFDOCK_REPO:-https://github.com/gcorso/DiffDock.git}"
-DIFFDOCK_REF="${DIFFDOCK_REF:-main}"
+DIFFDOCK_REF="${DIFFDOCK_REF:-85c49b60d3e0b0182a59ee43a34a6d7036981284}"
 
 mkdir -p "$EXTERNAL/.venvs" "$WEIGHTS_DIR" "$CACHE_DIR" "$EXTERNAL/src"
 
@@ -32,7 +32,9 @@ fi
 if [[ ! -d "$SRC_DIR/.git" ]]; then
     echo "[diffdock] cloning $DIFFDOCK_REPO@$DIFFDOCK_REF"
     rm -rf "$SRC_DIR"
-    git clone --depth 1 --branch "$DIFFDOCK_REF" "$DIFFDOCK_REPO" "$SRC_DIR"
+    git init -q "$SRC_DIR"
+    git -C "$SRC_DIR" fetch --depth 1 "$DIFFDOCK_REPO" "$DIFFDOCK_REF"
+    git -C "$SRC_DIR" checkout -q FETCH_HEAD
 fi
 
 if [[ ! -x "$VENV/bin/python" ]]; then
@@ -58,6 +60,8 @@ torch==2.1.0+cu121
 torchvision==0.16.0+cu121
 setuptools<70
 EOF
+# Versions of the environment used during CASP17.
+grep -vE '^(torch|torchvision|setuptools)==' "$REPO_ROOT/scripts/install/locks/diffdock.txt" >> "$CONSTRAINTS"
 
 # setuptools first so legacy sdists that import pkg_resources can build.
 VIRTUAL_ENV="$VENV" uv pip install --python "$VPY" -c "$CONSTRAINTS" \

@@ -30,7 +30,7 @@ uv venv --python "$PYTHON_VERSION" "$VENV"
 echo "[boltz] installing $BOLTZ_SPEC into $VENV"
 # Use uv pip install for the in-venv install. Boltz pulls torch + cuequivariance;
 # resolve into the venv only.
-VIRTUAL_ENV="$VENV" uv pip install --python "$VENV/bin/python" "$BOLTZ_SPEC"
+VIRTUAL_ENV="$VENV" uv pip install --python "$VENV/bin/python" -c "$REPO_ROOT/scripts/install/locks/boltz.txt" "$BOLTZ_SPEC"
 
 echo "[boltz] verifying"
 "$VENV/bin/boltz" --help >/dev/null

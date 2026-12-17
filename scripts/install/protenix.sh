@@ -26,7 +26,8 @@ uv venv --python "$PYTHON_VERSION" "$VENV"
 echo "[protenix] installing $PROTENIX_SPEC into $VENV"
 # Protenix JIT-compiles a fast LayerNorm CUDA extension on first import; the
 # compiler driver is `ninja`, which is not pulled in by Protenix's metadata.
-VIRTUAL_ENV="$VENV" uv pip install --python "$VENV/bin/python" "$PROTENIX_SPEC" "ninja"
+VIRTUAL_ENV="$VENV" uv pip install --python "$VENV/bin/python" -c "$REPO_ROOT/scripts/install/locks/protenix.txt" \
+    "$PROTENIX_SPEC" "ninja"
 
 echo "[protenix] verifying"
 # Protenix's CLI entry point lazy-loads CUDA extensions on `--help`, so we
