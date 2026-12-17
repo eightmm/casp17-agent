@@ -115,9 +115,10 @@ were still in each template's crystal frame — on T2409 the top template centre
 `(20.8, 42.5, 96.8)` against a docking-frame `Ser157 OG` at `(2.4, -5.5, 5.2)`, so
 Vina was docking the strongest prior into empty space.
 
-**Ranking** — `LSCORE = 0.60·consensus + 0.30·ranker + 0.10·pocket_pLDDT`, where
-consensus is 70 % cluster size and 30 % *source diversity*: a pose that Lane A,
-Lane B and Lane C independently agree on outranks a bigger single-lane cluster.
+**Ranking** — `z = 0.60·consensus + 0.30·ranker + 0.10·pocket_pLDDT`, followed by
+`LSCORE = sigmoid(4·(z - 0.5))`. Consensus is 70 % normalized cluster size and
+30 % *lane diversity*, rewarding agreement between Lane A, Lane B and Lane C;
+cross-lane agreement is a bonus, not a guarantee of outranking every larger cluster.
 
 **Gates** — PoseBusters validity, a **stereo gate** that catches co-folders
 emitting the mirror image of a chiral ligand (right pocket, right 2D graph,

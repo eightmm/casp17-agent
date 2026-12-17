@@ -228,36 +228,30 @@ the MCS bar; Lane A + C carry those targets.
 
 Pocket sources, in order of trust:
 
-1. **template-derived (`source: template`)** — for each template that survived the
-   ligand filter (`mcs_ratio ≥ 0.4`), take the centroid of the superposed template
-   ligand's heavy atoms. This is the **strongest single pocket prior we have**:
-   the template already binds a chemically related ligand at that exact site.
-   - Cluster centroids across templates (single-linkage, 4 Å cutoff).
-   - Cluster confidence = `Σ mcs_ratio_i × seq_identity_i` for member templates.
-   - Output one pocket per cluster, sorted by confidence.
-2. **cofolding-predicted (`source: cofolding`)** — Lane A models output a ligand
-   pose embedded in the receptor frame. Take the heavy-atom centroid of the top-3
-   cofolding poses (by ranking_score) and cluster (4 Å). One pocket per cluster.
-3. **P2Rank (`source: p2rank`)** — ML pocket detection on Lane A's top receptor.
-   Useful when 1 and 2 disagree, or for novel-chemistry targets where templates
-   are silent. Keep top-3 P2Rank pockets.
-4. **manual override (`source: manual`)** — `data/targets/<id>/pocket_hint.yaml`
-   for membrane / unusual targets where automated detection is known-bad.
-   Loaded if present.
+1. **Manual override (`source: manual`)** — optional explicit pocket hints.
+2. **Research (`source: research`)** — catalytic/functional residues from the
+   research briefing, grounded on folded models by deterministic atom lookup.
+3. **Template-derived (`source: template`)** — bound-ligand centroids from
+   retained template poses, transformed to the canonical docking receptor frame.
+4. **Co-folding (`source: cofolding`)** — ligand centroids collected from staged
+   co-folding models and transformed to that same frame.
+5. **P2Rank (`source: p2rank`)** — predicted pockets on the docking receptor,
+   when the executable and a suitable receptor are available.
 
 Selection rules feeding Lane C — **dock every surviving pocket**:
-- Merge candidates from all enabled sources into one list.
+- Cluster candidates within each source by single linkage at 4 Å by default.
 - Cross-source dedupe: any two centres within `cross_source_dedupe_a` (default 6 Å)
-  are merged; the higher-trust source wins (template > cofolding > p2rank > manual).
+  are merged; the higher-trust source wins (manual > research > template > cofolding > p2rank).
 - The dedup'd list is sorted by `(source_priority, confidence)` and capped at
-  `max_pockets` (default 8; fast=3, quality=12) — a *safety* limit, not a quality
-  filter. In practice 3–6 pockets survive dedupe.
+  `max_pockets` (CLI default 8; YAML presets declare fast=3, quality=12, which
+  must be passed to the caller to take effect) — a *safety* limit, not a quality
+  filter. The retained count depends on available candidates.
 - **No further pruning** before docking. Wrong pockets are filtered downstream:
-  PoseBusters drops clashing poses, consensus clustering isolates them, the GNN
-  ranker scores them low. The cost of an extra Vina run (~5 min) is small compared
-  to the cost of cutting the correct pocket (target lost).
-- `priority_rank` of each pocket is stored in `pockets.json`; the ranker uses it
-  as a soft prior, not a hard gate.
+  PoseBusters, consensus clustering and pose-quality ranking evaluate the resulting
+  poses. Keeping alternative sites avoids discarding a correct pocket solely
+  because a geometric detector ranks it below another cavity.
+- `priority_rank` is stored in `pockets.json`; it controls pocket ordering and
+  retention, not a separate term in the LSCORE formula.
 
 Why we don't cut harder: CASP16 retrospectives show two competing failure modes
 — (a) P2Rank/SwinSite picked the wrong cleft (one ClusPro report cites 37 Å
@@ -302,25 +296,29 @@ Reduction target: 125+ raw poses → ~50 valid candidates.
 Procedure:
 - Pairwise symmetry-corrected RMSD (heavy atoms only, RDKit `GetBestRMS`).
 - Hierarchical clustering (average linkage), cutoff = 2.0 Å.
-- Cluster representatives: pose with lowest mean intra-cluster RMSD.
+- Initial cluster representatives are medoids. The scoring stage replaces each
+  with the member maximizing pose quality plus pocket pLDDT before ranking.
 
 Why this matters: CASP16's MULTICOM_ligand showed unsupervised consensus is the
 strongest pose-ranking signal *when no labels exist*. Cluster size correlates with
 pose correctness more reliably than any single-model confidence.
 
-## Stage 6 — GNN re-ranker
+## Stage 6 — pose-quality and consensus ranking
 
-**Input:** cluster representatives (≤ 5 per pocket).
-**Output:** `runs/<id>/score/ranker.json`
+**Input:** clustered valid poses and per-pose quality/confidence signals.
+**Output:** `runs/<id>/score/ranked.json`
 
-A pretrained GNN scores `(receptor_pocket, ligand_pose) → P(rmsd < 2 Å)`. We start
-with **off-the-shelf GNINA** as v1 and switch to a trained ranker (PoseBusters-passing
-PDB poses, contrastive loss) once the dataset exists. Output is a calibrated probability
-that becomes `LSCORE` in the LG file.
+Pose quality blends GNINA CNN, PoseBusters validity, torsional strain and metal
+coordination with weights 0.50/0.20/0.15/0.15. Without a GNINA value, the remaining
+three signals use weights 0.45/0.30/0.25. `score/ranker.py` combines pose quality,
+consensus and pocket pLDDT and applies a sigmoid transform; this is not by itself
+evidence of a statistically calibrated probability of pose correctness.
 
-`LSCORE = sigmoid(0.6 · z_consensus + 0.3 · z_ranker + 0.1 · z_plddt_pocket)`
+`z = 0.6 · z_consensus + 0.3 · z_ranker + 0.1 · z_plddt_pocket`
 
-(Weights to be tuned on a CASP15 + CASP16 retrospective set.)
+`LSCORE = sigmoid(4 · (z - 0.5))`
+
+These are the implemented weights, not a claim of retrospective optimization.
 
 ## Stage 7 — affinity ensemble
 

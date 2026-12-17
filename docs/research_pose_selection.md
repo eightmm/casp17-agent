@@ -111,17 +111,20 @@ superposition in `score/superpose.py`. See `docs/decisions/0002-canonical-pocket
 the LG file:
 
 ```
-LSCORE = 0.60 · consensus + 0.30 · ranker + 0.10 · pocket_pLDDT
+z = 0.60 · consensus + 0.30 · ranker + 0.10 · pocket_pLDDT
+LSCORE = sigmoid(4 · (z - 0.5))
 ```
 
-- **consensus** — 70 % raw cluster size, 30 % *source diversity*. A cluster whose
+- **consensus** — 70 % cluster size normalized by the largest cluster, 30 %
+  *lane diversity*. A cluster whose
   members all come from one lane scores 0 on diversity; two distinct lanes score
   0.5; three or more (Lane A co-fold + Lane B template + Lane C dock agreeing on
   the same pose) score 1.0. Agreement across independent methods is the strongest
   evidence available without an experimental structure.
-- **ranker** — GNINA CNN rescoring when a CUDA device is present; defaults to a
-  neutral 0.5 when there is no backend, so the formula degrades to
-  `0.6·consensus + 0.1·pLDDT + 0.15` rather than inventing a fake ML score.
+- **ranker** — a blend of available GNINA CNN, PoseBusters, strain and metal
+  coordination signals. Without GNINA, the other signals are reweighted. The
+  ranker defaults to a neutral 0.5 only when no pose-quality input is supplied. In that case
+  `z = 0.6·consensus + 0.1·pLDDT + 0.15`, still followed by the sigmoid transform.
 - **pocket pLDDT** — the co-folder's own confidence *inside the binding pocket*,
   not the global average.
 
